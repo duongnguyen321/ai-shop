@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js" // Specifies the Prisma client
+}
+
+datasource db {
+  provider = "postgresql" // Specifies the database provider, PostgreSQL in this case
+  url      = env("PRISMA_URL") // Connection URL, fetched from environment variables
+}
+
+// Defines the structure for the users table
+model users {
+  id         String        @id @default(uuid()) // Unique identifier for the user
+  username   String        @unique // Username, must be unique
+  password   String // User's password
+  email      String        @unique // User's email, must be unique
+  role       UserRoleTypes @default(user) // User's role, defaults to "user"
+  created_at DateTime?     @default(now()) // Timestamp of user account creation
+  updated_at DateTime?     @updatedAt // Timestamp of last user account update
+
+  // NextAuth.js relations
+  accounts Account[]
+  sessions Session[]
+
+  // E-commerce relations
+  orders     orders[]
+  carts      carts[]
+  addresses  addresses[]
+  reviews    reviews[]
+
+  @@map("users")
+}
+
+enum UserRoleTypes {
+  user
+  admin
+  superadmin
+}
+
+// Categories model
+model categories {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  description String?    @db.Text
+  slug        String     @unique
+  created_at  DateTime   @default(now())
+  updated_at  DateTime   @updatedAt
+
+  // Relations
+  products products[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+// Products model
+model products {
+  id          String        @id @default(uuid())
+  name        String
+  description String?       @db.Text
+  price       Decimal       @db.Decimal(10, 2)
+  currency    String        @default("USD") @db.VarChar(3)
+  category_id String?
+  stock       Int           @default(0)
+  status      ProductStatus @default(active)
+  images      String[]      @default([])
+  sales       Int           @default(0)
+  created_at  DateTime      @default(now())
+  updated_at  DateTime      @updatedAt
+
+  // Relations
+  category    categories?  @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  order_items order_items[]
+  cart_items  cart_items[]
+  reviews     reviews[]
+
+  @@index([category_id])
+  @@index([status])
+  @@index([price])
+  @@index([created_at])
+  @@map("products")
+}
+
+enum ProductStatus {
+  active
+  inactive
+  out_of_stock
+  discontinued
+}
+
+// Orders model
+model orders {
+  id               String      @id @default(uuid())
+  user_id          String
+  status           OrderStatus @default(pending)
+  subtotal         Decimal     @db.Decimal(10, 2)
+  tax              Decimal     @default(0) @db.Decimal(10, 2)
+  shipping         Decimal     @default(0) @db.Decimal(10, 2)
+  total            Decimal     @db.Decimal(10, 2)
+  payment_method   String?
+  shipping_address Json?
+  tracking_number  String?     @unique
+  created_at       DateTime    @default(now())
+  updated_at       DateTime    @updatedAt
+
+  // Relations
+  user        users         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  order_items order_items[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([tracking_number])
+  @@map("orders")
+}
+
+enum OrderStatus {
+  pending
+  confirmed
+  processing
+  shipped
+  delivered
+  cancelled
+  refunded
+}
+
+// Order items model
+model order_items {
+  id         String  @id @default(uuid())
+  order_id   String
+  product_id String
+  quantity   Int
+  price      Decimal @db.Decimal(10, 2)
+  subtotal   Decimal @db.Decimal(10, 2)
+
+  // Relations
+  order   orders   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id])
+  @@index([product_id])
+  @@map("order_items")
+}
+
+// Carts model
+model carts {
+  id         String   @id @default(uuid())
+  user_id    String   @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relations
+  user       users        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  cart_items cart_items[]
+
+  @@map("carts")
+}
+
+// Cart items model
+model cart_items {
+  id         String   @id @default(uuid())
+  cart_id    String
+  product_id String
+  quantity   Int
+  added_at   DateTime @default(now())
+
+  // Relations
+  cart    carts    @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+  product products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([cart_id, product_id])
+  @@index([cart_id])
+  @@index([product_id])
+  @@map("cart_items")
+}
+
+// Addresses model
+model addresses {
+  id         String   @id @default(uuid())
+  user_id    String
+  name       String
+  street     String
+  city       String
+  state      String
+  zip_code   String   @map("zip_code")
+  country    String
+  phone      String?
+  is_default Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  // Relations
+  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([is_default])
+  @@map("addresses")
+}
+
+// Reviews model
+model reviews {
+  id         String   @id @default(uuid())
+  product_id String
+  user_id    String
+  rating     Int      @db.SmallInt // 1-5 rating
+  comment    String?  @db.Text
+  created_at DateTime @default(now())
+
+  // Relations
+  product products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  user    users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([product_id, user_id]) // One review per user per product
+  @@index([product_id])
+  @@index([user_id])
+  @@index([rating])
+  @@index([created_at])
+  @@map("reviews")
+}
+
+// NextAuth.js required tables
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user users @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+  user         users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}

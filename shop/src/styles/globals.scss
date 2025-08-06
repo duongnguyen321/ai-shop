@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for Theme Transitions */
+:root {
+  --transition-duration: 300ms;
+  --transition-timing: ease-in-out;
+  --gradient-angle: 135deg;
+}
+
+/* Global smooth scrolling and responsive font sizes */
+html {
+  scroll-behavior: smooth;
+  transition: font-size var(--transition-duration) var(--transition-timing);
+
+  @media (max-width: 900px) {
+    font-size: 90%;
+  }
+  @media (max-width: 768px) {
+    font-size: 100%;
+  }
+}
+
+/* Body base styling with theme transitions */
+body {
+  @apply transition-all duration-300 ease-in-out;
+  @apply antialiased;
+  line-height: 1.6;
+
+  /* Smooth color transitions for theme changes */
+  transition: background-color var(--transition-duration)
+      var(--transition-timing),
+    color var(--transition-duration) var(--transition-timing);
+}
+
+/* Enhanced image styling */
+img {
+  object-fit: cover !important;
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Base content styles with theme support */
+%base-content {
+  @apply my-2 transition-colors duration-300 ease-in-out;
+}
+
+/* Typography with enhanced theme support */
+p {
+  @extend %base-content;
+  // @apply text-foreground/90;
+}
+
+h1 {
+  @extend %base-content;
+  @apply text-4xl text-foreground bg-gradient-to-r from-primary-600 via-secondary-500 to-primary-600 bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: gradient 3s linear infinite;
+}
+
+h2 {
+  @extend %base-content;
+  @apply text-3xl text-foreground/95;
+}
+
+h3 {
+  @extend %base-content;
+  @apply text-2xl text-foreground/90;
+}
+
+h4 {
+  @extend %base-content;
+  @apply text-xl text-foreground/85;
+}
+
+h5 {
+  @extend %base-content;
+  @apply text-lg text-foreground/80;
+}
+
+h6 {
+  @extend %base-content;
+  @apply text-base text-foreground/75;
+}
+
+/* Enhanced link styles */
+a {
+  @apply transition-all duration-300 ease-in-out;
+  @apply hover:underline decoration-primary-500 decoration-2 underline-offset-2;
+  @apply text-primary-600 dark:text-primary-400;
+
+  &[target='_blank'] {
+    @apply text-primary-600 dark:text-primary-400;
+    @apply drop-shadow-sm shadow-primary-500/20 text-lg;
+    @apply hover:text-primary-700 dark:hover:text-primary-300;
+  }
+
+  &:hover {
+    @apply scale-105 text-primary-700 dark:text-primary-300 font-bold;
+    transform-origin: left center;
+  }
+}
+
+/* Base text elements */
+span,
+q,
+a {
+  @apply text-base p-0 m-0 transition-colors duration-300 ease-in-out;
+}
+
+/* Enhanced list styling */
+ul {
+  @apply pl-2 list-disc text-foreground/80;
+
+  > li {
+    @apply my-2 transition-colors duration-300 ease-in-out;
+
+    &::marker {
+      @apply text-primary-500;
+    }
+  }
+}
+
+/* Typography emphasis */
+em,
+i {
+  @apply italic text-primary-600 dark:text-primary-400;
+}
+
+q {
+  quotes: none;
+}
+
+/* Enhanced table styling */
+table {
+  @apply w-full border-collapse transition-all duration-300 ease-in-out;
+
+  tr {
+    @apply border-b border-divider transition-colors duration-300 ease-in-out;
+    @apply hover:bg-content2/50;
+
+    td,
+    th {
+      @apply p-2 text-foreground transition-colors duration-300 ease-in-out;
+    }
+
+    th {
+      @apply bg-content2 font-semibold text-foreground/90;
+    }
+  }
+}
+
+/* Utility classes */
+.p-m0 p {
+  @apply m-0 p-0;
+}
+
+span.non-break {
+  font-size: inherit;
+}
+
+/* Theme-aware gradient backgrounds */
+.gradient-bg-light {
+  background: linear-gradient(var(--gradient-angle), #f3f1ff, #fdf2f8, #f0fdf4);
+}
+
+.gradient-bg-dark {
+  background: linear-gradient(var(--gradient-angle), #4c1d95, #831843, #14532d);
+}
+
+/* Enhanced component transitions */
+.theme-transition {
+  transition: background-color var(--transition-duration)
+      var(--transition-timing),
+    border-color var(--transition-duration) var(--transition-timing),
+    color var(--transition-duration) var(--transition-timing),
+    fill var(--transition-duration) var(--transition-timing),
+    stroke var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing),
+    box-shadow var(--transition-duration) var(--transition-timing);
+}
+
+/* Vibrant accent elements */
+.vibrant-accent {
+  @apply bg-gradient-to-r from-primary-500 via-secondary-500 to-success-500;
+  @apply bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: gradient 3s ease infinite;
+}
+
+/* Enhanced focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  @apply focus:ring-offset-background transition-all duration-200;
+}
+
+/* Smooth hover effects */
+.hover-lift {
+  @apply transition-all duration-300 ease-out;
+  @apply hover:scale-105 hover:-translate-y-1;
+  @apply hover:shadow-lg hover:shadow-primary-500/20;
+}
+
+/* Glass morphism effect */
+.glass {
+  @apply bg-background/70 backdrop-blur-md border border-foreground/10;
+  @apply shadow-lg shadow-primary-500/10;
+}
+
+/* Loading states with theme support */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    theme('colors.content2') 25%,
+    theme('colors.content3') 50%,
+    theme('colors.content2') 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Improved scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-content2;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-500 rounded-full;
+
+  &:hover {
+    @apply bg-primary-600;
+  }
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-primary-500/30 text-foreground;
+}
+
+::-moz-selection {
+  @apply bg-primary-500/30 text-foreground;
+}

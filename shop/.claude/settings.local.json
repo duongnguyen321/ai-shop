@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__serena__check_onboarding_performed",
+      "mcp__serena__onboarding",
+      "mcp__serena__list_dir",
+      "mcp__serena__write_memory",
+      "mcp__context7__get-library-docs",
+      "Bash(npm install:*)",
+      "Bash(bun add:*)",
+      "Bash(npm run lint)",
+      "Bash(npx prisma generate:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(npm run build:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(bun run:*)",
+      "Bash(bun list:*)",
+      "Bash(grep:*)",
+      "mcp__serena__search_for_pattern",
+      "Bash(NEXT_LINT=false bun run build)",
+      "mcp__serena__find_file",
+      "Bash(bun:*)",
+      "Bash(curl:*)",
+      "mcp__serena__find_symbol",
+      "mcp__serena__replace_symbol_body",
+      "mcp__serena__get_symbols_overview",
+      "mcp__serena__read_memory"
+    ],
+    "deny": []
+  }
+}
