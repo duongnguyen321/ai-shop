@@ -82,7 +82,7 @@ export default function AdminNavigation({ userRole }: AdminNavigationProps) {
               <Link
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all duration-300',
+                  'flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all',
                   isActive
                     ? 'text-primary-600 dark:text-primary-400 bg-primary-100 dark:bg-primary-900/30 scale-105 shadow-lg shadow-primary-500/20'
                     : 'text-foreground/80 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-content2 hover:scale-105'

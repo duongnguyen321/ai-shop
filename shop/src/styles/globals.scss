@@ -24,7 +24,7 @@ html {
 
 /* Body base styling with theme transitions */
 body {
-  @apply transition-all duration-300 ease-in-out;
+  @apply transition-all ease-in-out;
   @apply antialiased;
   line-height: 1.6;
 
@@ -37,12 +37,12 @@ body {
 /* Enhanced image styling */
 img {
   object-fit: cover !important;
-  @apply transition-all duration-300 ease-in-out;
+  @apply transition-all ease-in-out;
 }
 
 /* Base content styles with theme support */
 %base-content {
-  @apply my-2 transition-colors duration-300 ease-in-out;
+  @apply my-2 transition-colors ease-in-out;
 }
 
 /* Typography with enhanced theme support */
@@ -85,7 +85,7 @@ h6 {
 
 /* Enhanced link styles */
 a {
-  @apply transition-all duration-300 ease-in-out;
+  @apply transition-all ease-in-out;
   @apply hover:underline decoration-primary-500 decoration-2 underline-offset-2;
   @apply text-primary-600 dark:text-primary-400;
 
@@ -105,7 +105,7 @@ a {
 span,
 q,
 a {
-  @apply text-base p-0 m-0 transition-colors duration-300 ease-in-out;
+  @apply text-base p-0 m-0 transition-colors ease-in-out;
 }
 
 /* Enhanced list styling */
@@ -113,7 +113,7 @@ ul {
   @apply pl-2 list-disc text-foreground/80;
 
   > li {
-    @apply my-2 transition-colors duration-300 ease-in-out;
+    @apply my-2 transition-colors ease-in-out;
 
     &::marker {
       @apply text-primary-500;
@@ -133,15 +133,15 @@ q {
 
 /* Enhanced table styling */
 table {
-  @apply w-full border-collapse transition-all duration-300 ease-in-out;
+  @apply w-full border-collapse transition-all ease-in-out;
 
   tr {
-    @apply border-b border-divider transition-colors duration-300 ease-in-out;
+    @apply border-b border-divider transition-colors ease-in-out;
     @apply hover:bg-content2/50;
 
     td,
     th {
-      @apply p-2 text-foreground transition-colors duration-300 ease-in-out;
+      @apply p-2 text-foreground transition-colors ease-in-out;
     }
 
     th {
@@ -196,9 +196,15 @@ span.non-break {
 
 /* Smooth hover effects */
 .hover-lift {
-  @apply transition-all duration-300 ease-out;
+  @apply transition-all ease-out;
   @apply hover:scale-105 hover:-translate-y-1;
   @apply hover:shadow-lg hover:shadow-primary-500/20;
+}
+
+/* Smooth hover effects */
+.hover-no-shadow {
+  @apply transition-all ease-out;
+  @apply hover:scale-105 hover:-translate-y-1;
 }
 
 /* Glass morphism effect */

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Modal,
   ModalContent,
@@ -21,7 +21,9 @@ interface AccessibilitySettingsProps {
   trigger?: React.ReactNode;
 }
 
-export default function AccessibilitySettings({ trigger }: AccessibilitySettingsProps) {
+export default function AccessibilitySettings({
+  trigger,
+}: AccessibilitySettingsProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { settings, updateSetting, resetSettings } = useAccessibility();
 
@@ -98,7 +100,9 @@ export default function AccessibilitySettings({ trigger }: AccessibilitySettings
               <ModalHeader className="flex gap-3 items-center">
                 <Accessibility className="text-2xl text-primary-600 dark:text-primary-400" />
                 <div>
-                  <h2 className="text-xl font-bold text-foreground">Accessibility Settings</h2>
+                  <h2 className="text-xl font-bold text-foreground">
+                    Accessibility Settings
+                  </h2>
                   <p className="text-sm text-foreground/60 font-normal">
                     Customize your experience for better accessibility
                   </p>
@@ -107,11 +111,18 @@ export default function AccessibilitySettings({ trigger }: AccessibilitySettings
 
               <ModalBody className="gap-4 py-6">
                 {settingsConfig.map((config, index) => (
-                  <Card key={config.key} className="theme-transition hover-lift">
-                    <CardBody className="p-4">
+                  <Card
+                    key={config.key}
+                    className="theme-transition hover-lift h-fit overflow-visible"
+                  >
+                    <CardBody className="p-4 ">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-start gap-3 flex-1">
-                          <span className="text-2xl" role="img" aria-hidden="true">
+                          <span
+                            className="text-2xl"
+                            role="img"
+                            aria-hidden="true"
+                          >
                             {config.icon}
                           </span>
                           <div className="flex-1">
@@ -125,7 +136,9 @@ export default function AccessibilitySettings({ trigger }: AccessibilitySettings
                         </div>
                         <Switch
                           isSelected={settings[config.key]}
-                          onValueChange={(value) => updateSetting(config.key, value)}
+                          onValueChange={(value) =>
+                            updateSetting(config.key, value)
+                          }
                           color="primary"
                           size="lg"
                           classNames={{
@@ -151,8 +164,9 @@ export default function AccessibilitySettings({ trigger }: AccessibilitySettings
                       </span>
                     </div>
                     <p className="text-xs text-foreground/60 mb-3">
-                      We automatically detected some of your system accessibility preferences.
-                      You can override them using the settings above.
+                      We automatically detected some of your system
+                      accessibility preferences. You can override them using the
+                      settings above.
                     </p>
                     <Button
                       size="sm"

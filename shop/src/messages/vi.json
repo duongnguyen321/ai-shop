@@ -1,0 +1,34 @@
+{
+  "HomePage": {
+    "title": "Trợ Lý AI Global Shop",
+    "welcome": "Mua sắm thông minh với AI - Duyệt, mua và quản lý đơn hàng thông qua cuộc trò chuyện thông minh",
+    "about": "Đi tới trang giới thiệu",
+    "aiPowered": "Hỗ Trợ AI",
+    "aiPoweredDesc": "Gợi ý thông minh phù hợp với nhu cầu của bạn",
+    "easyShopping": "Mua Sắm Dễ Dàng",
+    "easyShoppingDesc": "Duyệt và mua sắm thông qua cuộc trò chuyện tự nhiên",
+    "secureFast": "Bảo Mật & Nhanh Chóng",
+    "secureFastDesc": "Thanh toán được bảo vệ với phản hồi siêu nhanh",
+    "footerText": "Được hỗ trợ bởi AI • Thanh toán an toàn qua Stripe • Phản hồi siêu nhanh",
+    "footerSubtext": "Trải nghiệm tương lai của mua sắm trực tuyến với trợ lý AI của chúng tôi"
+  },
+  "Navigation": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "products": "Sản phẩm",
+    "contact": "Liên hệ",
+    "aiShopping": "Mua sắm AI",
+    "admin": "Quản trị"
+  },
+  "Common": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "success": "Thành công",
+    "submit": "Gửi",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "confirm": "Xác nhận"
+  }
+}

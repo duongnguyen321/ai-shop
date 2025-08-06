@@ -88,8 +88,8 @@ export const isAccessible = (
  * Get theme-appropriate CSS classes for common components
  */
 export const getThemeClasses = (component: string) => {
-  const baseClasses = 'transition-colors duration-300 ease-in-out';
-  
+  const baseClasses = 'transition-colors ease-in-out';
+
   const componentClasses: Record<string, string> = {
     card: `${baseClasses} bg-content1 border border-divider shadow-lg hover:shadow-xl hover:shadow-primary-500/10`,
     button: `${baseClasses} focus-ring hover-lift`,
@@ -107,7 +107,7 @@ export const getThemeClasses = (component: string) => {
  */
 export const themeConfig = {
   transitions: {
-    default: 'transition-all duration-300 ease-in-out',
+    default: 'transition-all ease-in-out',
     fast: 'transition-all duration-150 ease-in-out',
     slow: 'transition-all duration-500 ease-in-out',
   },
@@ -122,7 +122,8 @@ export const themeConfig = {
     success: 'bg-gradient-to-r from-success-400 to-success-600',
     warning: 'bg-gradient-to-r from-warning-400 to-warning-600',
     danger: 'bg-gradient-to-r from-danger-400 to-danger-600',
-    rainbow: 'bg-gradient-to-r from-primary-500 via-secondary-500 via-success-500 to-warning-500',
+    rainbow:
+      'bg-gradient-to-r from-primary-500 via-secondary-500 via-success-500 to-warning-500',
   },
   glass: {
     light: 'bg-white/70 backdrop-blur-md border border-white/20',
@@ -169,7 +170,8 @@ export const generateThemeStyles = (theme: 'light' | 'dark' | 'vibrant') => {
       '--accent': 'rgb(168 85 247)',
     },
     vibrant: {
-      '--bg-primary': 'linear-gradient(135deg, rgb(102 126 234) 0%, rgb(118 75 162) 100%)',
+      '--bg-primary':
+        'linear-gradient(135deg, rgb(102 126 234) 0%, rgb(118 75 162) 100%)',
       '--text-primary': 'rgb(255 255 255)',
       '--accent': 'rgb(255 107 107)',
     },

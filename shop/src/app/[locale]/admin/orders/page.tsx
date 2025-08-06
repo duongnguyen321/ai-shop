@@ -24,7 +24,7 @@ import {
   SelectItem,
   Pagination,
   Spinner,
-  Divider
+  Divider,
 } from '@heroui/react';
 import { useSession } from 'next-auth/react';
 import {
@@ -32,8 +32,8 @@ import {
   getOrderById,
   updateOrderStatus,
   // addTrackingNumber,
-  AdminOrder
-} from '@/app/actions/admin-orders';
+  AdminOrder,
+} from '@/actions/admin-orders';
 import { OrderStatus } from '@prisma/client';
 
 type Order = AdminOrder;
@@ -45,7 +45,7 @@ const ORDER_STATUSES = [
   OrderStatus.shipped,
   OrderStatus.delivered,
   OrderStatus.cancelled,
-  OrderStatus.refunded
+  OrderStatus.refunded,
 ];
 
 export default function AdminOrdersPage() {
@@ -72,9 +72,9 @@ export default function AdminOrdersPage() {
           status: statusFilter,
           dateRange: dateFilter as any,
           page,
-          limit: 20
+          limit: 20,
         });
-        
+
         setOrders(response.orders);
         setTotalPages(response.totalPages);
         setTotalCount(response.totalCount);
@@ -89,7 +89,10 @@ export default function AdminOrdersPage() {
     fetchOrders();
   }, [page, searchQuery, statusFilter, dateFilter]);
 
-  const handleUpdateStatus = async (orderId: string, newStatus: OrderStatus) => {
+  const handleUpdateStatus = async (
+    orderId: string,
+    newStatus: OrderStatus
+  ) => {
     try {
       await updateOrderStatus(orderId, newStatus);
       // Refresh orders list
@@ -98,7 +101,7 @@ export default function AdminOrdersPage() {
       console.error('Error updating order status:', error);
     }
   };
-  
+
   const refreshOrdersList = async () => {
     try {
       const response = await getOrders({
@@ -106,7 +109,7 @@ export default function AdminOrdersPage() {
         status: statusFilter,
         dateRange: dateFilter as any,
         page,
-        limit: 20
+        limit: 20,
       });
       setOrders(response.orders);
       setTotalPages(response.totalPages);
@@ -119,26 +122,36 @@ export default function AdminOrdersPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case OrderStatus.pending: return 'warning';
-      case OrderStatus.confirmed: return 'primary';
-      case OrderStatus.processing: return 'secondary';
-      case OrderStatus.shipped: return 'success';
-      case OrderStatus.delivered: return 'success';
-      case OrderStatus.cancelled: return 'danger';
-      case OrderStatus.refunded: return 'danger';
-      default: return 'default';
+      case OrderStatus.pending:
+        return 'warning';
+      case OrderStatus.confirmed:
+        return 'primary';
+      case OrderStatus.processing:
+        return 'secondary';
+      case OrderStatus.shipped:
+        return 'success';
+      case OrderStatus.delivered:
+        return 'success';
+      case OrderStatus.cancelled:
+        return 'danger';
+      case OrderStatus.refunded:
+        return 'danger';
+      default:
+        return 'default';
     }
   };
 
   const getStatusText = (status: string) => {
-    return status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+    return status.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
-  const filteredOrders = orders.filter(order => {
-    const matchesSearch = order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         order.userEmail.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         order.userName?.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || order.status === statusFilter;
+  const filteredOrders = orders.filter((order) => {
+    const matchesSearch =
+      order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.userEmail.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      order.userName?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus =
+      statusFilter === 'all' || order.status === statusFilter;
     // Add date filtering logic here if needed
     return matchesSearch && matchesStatus;
   });
@@ -167,7 +180,7 @@ export default function AdminOrdersPage() {
         <Card>
           <CardBody className="text-center">
             <div className="text-2xl font-bold text-orange-600">
-              {orders.filter(o => o.status === OrderStatus.pending).length}
+              {orders.filter((o) => o.status === OrderStatus.pending).length}
             </div>
             <div className="text-sm text-gray-600">Pending</div>
           </CardBody>
@@ -175,7 +188,7 @@ export default function AdminOrdersPage() {
         <Card>
           <CardBody className="text-center">
             <div className="text-2xl font-bold text-blue-600">
-              {orders.filter(o => o.status === OrderStatus.processing).length}
+              {orders.filter((o) => o.status === OrderStatus.processing).length}
             </div>
             <div className="text-sm text-gray-600">Processing</div>
           </CardBody>
@@ -183,7 +196,7 @@ export default function AdminOrdersPage() {
         <Card>
           <CardBody className="text-center">
             <div className="text-2xl font-bold text-green-600">
-              {orders.filter(o => o.status === OrderStatus.shipped).length}
+              {orders.filter((o) => o.status === OrderStatus.shipped).length}
             </div>
             <div className="text-sm text-gray-600">Shipped</div>
           </CardBody>
@@ -191,7 +204,7 @@ export default function AdminOrdersPage() {
         <Card>
           <CardBody className="text-center">
             <div className="text-2xl font-bold text-purple-600">
-              {orders.filter(o => o.status === OrderStatus.delivered).length}
+              {orders.filter((o) => o.status === OrderStatus.delivered).length}
             </div>
             <div className="text-sm text-gray-600">Delivered</div>
           </CardBody>
@@ -213,12 +226,14 @@ export default function AdminOrdersPage() {
               label="Status"
               placeholder="Filter by status"
               selectedKeys={statusFilter !== 'all' ? [statusFilter] : []}
-              onSelectionChange={(keys) => setStatusFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setStatusFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
               <>
                 <SelectItem key="all">All Status</SelectItem>
-                {ORDER_STATUSES.map(status => (
+                {ORDER_STATUSES.map((status) => (
                   <SelectItem key={status}>{getStatusText(status)}</SelectItem>
                 ))}
               </>
@@ -227,7 +242,9 @@ export default function AdminOrdersPage() {
               label="Date"
               placeholder="Filter by date"
               selectedKeys={dateFilter !== 'all' ? [dateFilter] : []}
-              onSelectionChange={(keys) => setDateFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setDateFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
               <SelectItem key="all">All Time</SelectItem>
@@ -242,7 +259,9 @@ export default function AdminOrdersPage() {
       {/* Orders Table */}
       <Card>
         <CardHeader>
-          <h3 className="text-lg font-semibold">Orders ({filteredOrders.length})</h3>
+          <h3 className="text-lg font-semibold">
+            Orders ({filteredOrders.length})
+          </h3>
         </CardHeader>
         <CardBody className="p-0">
           <Table aria-label="Orders table">
@@ -262,7 +281,9 @@ export default function AdminOrdersPage() {
                     <div>
                       <p className="font-mono text-sm">{order.id}</p>
                       {order.trackingNumber && (
-                        <p className="text-xs text-gray-500">Track: {order.trackingNumber}</p>
+                        <p className="text-xs text-gray-500">
+                          Track: {order.trackingNumber}
+                        </p>
                       )}
                     </div>
                   </TableCell>
@@ -274,9 +295,14 @@ export default function AdminOrdersPage() {
                   </TableCell>
                   <TableCell>
                     <div>
-                      <p className="font-medium">{order.items.length} item(s)</p>
+                      <p className="font-medium">
+                        {order.items.length} item(s)
+                      </p>
                       <p className="text-xs text-gray-500">
-                        {order.items.slice(0, 2).map(item => item.productName).join(', ')}
+                        {order.items
+                          .slice(0, 2)
+                          .map((item) => item.productName)
+                          .join(', ')}
                         {order.items.length > 2 && '...'}
                       </p>
                     </div>
@@ -284,7 +310,9 @@ export default function AdminOrdersPage() {
                   <TableCell>
                     <div>
                       <p className="font-medium">${order.total.toFixed(2)}</p>
-                      <p className="text-xs text-gray-500">{order.paymentMethod}</p>
+                      <p className="text-xs text-gray-500">
+                        {order.paymentMethod}
+                      </p>
                     </div>
                   </TableCell>
                   <TableCell>
@@ -298,7 +326,7 @@ export default function AdminOrdersPage() {
                       className="min-w-32"
                       size="sm"
                     >
-                      {ORDER_STATUSES.map(status => (
+                      {ORDER_STATUSES.map((status) => (
                         <SelectItem key={status}>
                           {getStatusText(status)}
                         </SelectItem>
@@ -337,11 +365,7 @@ export default function AdminOrdersPage() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center">
-          <Pagination
-            total={totalPages}
-            page={page}
-            onChange={setPage}
-          />
+          <Pagination total={totalPages} page={page} onChange={setPage} />
         </div>
       )}
 
@@ -357,12 +381,20 @@ export default function AdminOrdersPage() {
                     {/* Order Header */}
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="text-lg font-semibold">{selectedOrder.id}</h3>
+                        <h3 className="text-lg font-semibold">
+                          {selectedOrder.id}
+                        </h3>
                         <p className="text-gray-600">
-                          Placed on {new Date(selectedOrder.createdAt).toLocaleDateString()}
+                          Placed on{' '}
+                          {new Date(
+                            selectedOrder.createdAt
+                          ).toLocaleDateString()}
                         </p>
                       </div>
-                      <Chip color={getStatusColor(selectedOrder.status)} variant="flat">
+                      <Chip
+                        color={getStatusColor(selectedOrder.status)}
+                        variant="flat"
+                      >
                         {getStatusText(selectedOrder.status)}
                       </Chip>
                     </div>
@@ -371,8 +403,14 @@ export default function AdminOrdersPage() {
                     <div>
                       <h4 className="font-medium mb-2">Customer Information</h4>
                       <div className="bg-gray-50 p-3 rounded-lg">
-                        <p><span className="font-medium">Name:</span> {selectedOrder.userName || 'N/A'}</p>
-                        <p><span className="font-medium">Email:</span> {selectedOrder.userEmail}</p>
+                        <p>
+                          <span className="font-medium">Name:</span>{' '}
+                          {selectedOrder.userName || 'N/A'}
+                        </p>
+                        <p>
+                          <span className="font-medium">Email:</span>{' '}
+                          {selectedOrder.userEmail}
+                        </p>
                       </div>
                     </div>
 
@@ -384,12 +422,16 @@ export default function AdminOrdersPage() {
                           <>
                             <p>{selectedOrder.shippingAddress.street}</p>
                             <p>
-                              {selectedOrder.shippingAddress.city}, {selectedOrder.shippingAddress.state} {selectedOrder.shippingAddress.zipCode}
+                              {selectedOrder.shippingAddress.city},{' '}
+                              {selectedOrder.shippingAddress.state}{' '}
+                              {selectedOrder.shippingAddress.zipCode}
                             </p>
                             <p>{selectedOrder.shippingAddress.country}</p>
                           </>
                         ) : (
-                          <p className="text-gray-500">No shipping address provided</p>
+                          <p className="text-gray-500">
+                            No shipping address provided
+                          </p>
                         )}
                       </div>
                     </div>
@@ -411,7 +453,9 @@ export default function AdminOrdersPage() {
                                 <TableCell>{item.productName}</TableCell>
                                 <TableCell>{item.quantity}</TableCell>
                                 <TableCell>${item.price.toFixed(2)}</TableCell>
-                                <TableCell>${item.subtotal.toFixed(2)}</TableCell>
+                                <TableCell>
+                                  ${item.subtotal.toFixed(2)}
+                                </TableCell>
                               </TableRow>
                             ))}
                           </TableBody>
@@ -446,10 +490,22 @@ export default function AdminOrdersPage() {
                     {/* Tracking Info */}
                     {selectedOrder.trackingNumber && (
                       <div>
-                        <h4 className="font-medium mb-2">Tracking Information</h4>
+                        <h4 className="font-medium mb-2">
+                          Tracking Information
+                        </h4>
                         <div className="bg-gray-50 p-3 rounded-lg">
-                          <p><span className="font-medium">Tracking Number:</span> {selectedOrder.trackingNumber}</p>
-                          <p><span className="font-medium">Last Updated:</span> {new Date(selectedOrder.updatedAt).toLocaleDateString()}</p>
+                          <p>
+                            <span className="font-medium">
+                              Tracking Number:
+                            </span>{' '}
+                            {selectedOrder.trackingNumber}
+                          </p>
+                          <p>
+                            <span className="font-medium">Last Updated:</span>{' '}
+                            {new Date(
+                              selectedOrder.updatedAt
+                            ).toLocaleDateString()}
+                          </p>
                         </div>
                       </div>
                     )}
@@ -461,8 +517,8 @@ export default function AdminOrdersPage() {
                   Close
                 </Button>
                 {selectedOrder?.status === OrderStatus.processing && (
-                  <Button 
-                    color="primary" 
+                  <Button
+                    color="primary"
                     onPress={() => {
                       handleUpdateStatus(selectedOrder.id, OrderStatus.shipped);
                       onClose();

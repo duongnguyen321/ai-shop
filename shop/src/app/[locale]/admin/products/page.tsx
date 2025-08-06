@@ -37,7 +37,7 @@ import {
   deleteProduct,
   getProductCategories,
   AdminProduct
-} from '@/app/actions/admin-products';
+} from '@/actions/admin-products';
 import { ProductStatus } from '@prisma/client';
 
 type Product = AdminProduct;

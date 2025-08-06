@@ -2,7 +2,7 @@
 
 import { FC } from 'react';
 import { VisuallyHidden } from '@react-aria/visually-hidden';
-import { SwitchProps, useSwitch, Button } from "@heroui/react";
+import { SwitchProps, useSwitch, Button } from '@heroui/react';
 import { useTheme } from 'next-themes';
 import { useIsSSR } from '@react-aria/ssr';
 import clsx from 'clsx';
@@ -43,7 +43,7 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
     <Component
       {...getBaseProps({
         className: clsx(
-          'px-px transition-all duration-300 hover:opacity-80 cursor-pointer',
+          'px-px transition-all hover:opacity-80 cursor-pointer',
           className,
           classNames?.base
         ),
@@ -66,7 +66,7 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
               'pt-px',
               'px-0',
               'mx-0',
-              'transition-all duration-300 ease-in-out',
+              'transition-all ease-in-out',
             ],
             classNames?.wrapper
           ),
@@ -84,9 +84,9 @@ export interface ThemeToggleProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const ThemeToggle: FC<ThemeToggleProps> = ({ 
-  className, 
-  size = 'md' 
+export const ThemeToggle: FC<ThemeToggleProps> = ({
+  className,
+  size = 'md',
 }) => {
   const { theme, setTheme } = useTheme();
   const isSSR = useIsSSR();
@@ -116,10 +116,10 @@ export const ThemeToggle: FC<ThemeToggleProps> = ({
       variant="ghost"
       onPress={toggleTheme}
       className={clsx(
-        'transition-all duration-300 ease-in-out',
+        'transition-all ease-in-out',
         'hover:scale-110 hover:bg-gradient-to-r',
-        theme === 'light' 
-          ? 'hover:from-purple-100 hover:to-pink-100' 
+        theme === 'light'
+          ? 'hover:from-purple-100 hover:to-pink-100'
           : 'hover:from-purple-900/20 hover:to-pink-900/20',
         className
       )}

@@ -32,7 +32,7 @@ import {
   getUserById,
   updateUserStatus,
   AdminUser
-} from '@/app/actions/admin-users';
+} from '@/actions/admin-users';
 // import { UserRoleTypes } from '@prisma/client';
 
 type User = AdminUser;

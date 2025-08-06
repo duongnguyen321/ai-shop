@@ -1,5 +1,5 @@
-import { auth } from '../../../auth';
-import { redirect } from 'next/navigation';
+import { auth } from '../../../../auth';
+import { redirect } from '@/i18n/navigation';
 import AdminNavigation from '@/components/admin/AdminNavigation';
 import { Card } from '@heroui/react';
 
@@ -12,12 +12,12 @@ export default async function AdminLayout({
 
   // Check if user is authenticated and has admin role
   if (!session) {
-    redirect('/auth/signin');
+    redirect({href: '/auth/signin', locale: 'vi'});
   }
 
-  const userRole = (session.user as any)?.role;
+  const userRole = (session!.user as any)?.role;
   if (userRole !== 'admin' && userRole !== 'superadmin') {
-    redirect('/');
+    redirect({href: '/', locale: 'vi'});
   }
 
   return (

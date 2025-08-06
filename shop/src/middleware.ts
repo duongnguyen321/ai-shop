@@ -1,12 +1,18 @@
-import type { NextRequest } from 'next/server';
-import { NextResponse } from 'next/server';
-export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
-  const nextUrl = request.nextUrl;
-  response.headers.set('x-pathname', nextUrl.pathname);
-  response.headers.set('x-search', nextUrl.search);
-  return response;
-}
+import createMiddleware from 'next-intl/middleware';
+import { auth } from '../auth';
+import {routing} from './i18n/routing';
+
+// Create the i18n middleware
+const intlMiddleware = createMiddleware(routing);
+
+export default auth((req) => {
+  // Run i18n middleware for all requests
+  return intlMiddleware(req);
+});
+
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  // Match all pathnames except for
+  // - … if they start with `/api`, `/_next` or `/_vercel`  
+  // - … the ones containing a dot (e.g. `favicon.ico`)
+  matcher: '/((?!api|_next|_vercel|.*\\..*).*)'
 };

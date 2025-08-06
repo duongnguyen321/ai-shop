@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { Button, Textarea, Card, CardBody, Avatar, Chip } from '@heroui/react';
-import { runEcommerceAgent } from '@/app/actions/ecommerce-agent';
+import { runEcommerceAgent } from '../actions/ecommerce-agent';
 import mdToHtml from '@/helpers/markdown';
 import cn from '@/utils/tailwind';
 // Remove deprecated ai/rsc import as we no longer use streaming

@@ -1,21 +1,23 @@
 'use client';
 
+import {useTranslations} from 'next-intl';
 import AIChatInterface from '@/components/AIChatInterface';
 import { Card, CardBody } from '@heroui/react';
 import { AutoAwesome, ShoppingBag, Security, Speed } from '@mui/icons-material';
 
 export default function HomePage() {
+  const t = useTranslations('HomePage');
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 via-background to-secondary-50 dark:from-primary-950/20 dark:via-background dark:to-secondary-950/20 flex flex-col theme-transition">
       {/* Hero Section */}
       <header className="py-12 text-center px-4">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 vibrant-accent">
-            Global Shop AI Assistant
+            {t('title')}
           </h1>
           <p className="text-foreground/80 text-xl md:text-2xl mb-8 leading-relaxed">
-            Shop smarter with AI - Browse, buy, and manage orders through
-            intelligent conversation
+            {t('welcome')}
           </p>
 
           {/* Feature Cards */}
@@ -24,10 +26,10 @@ export default function HomePage() {
               <CardBody className="text-center p-6">
                 <AutoAwesome className="text-4xl text-primary-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  AI-Powered
+                  {t('aiPowered')}
                 </h3>
                 <p className="text-foreground/70">
-                  Smart recommendations tailored to your needs
+                  {t('aiPoweredDesc')}
                 </p>
               </CardBody>
             </Card>
@@ -36,10 +38,10 @@ export default function HomePage() {
               <CardBody className="text-center p-6">
                 <ShoppingBag className="text-4xl text-secondary-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Easy Shopping
+                  {t('easyShopping')}
                 </h3>
                 <p className="text-foreground/70">
-                  Browse and buy through natural conversation
+                  {t('easyShoppingDesc')}
                 </p>
               </CardBody>
             </Card>
@@ -48,10 +50,10 @@ export default function HomePage() {
               <CardBody className="text-center p-6">
                 <Security className="text-4xl text-success-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Secure & Fast
+                  {t('secureFast')}
                 </h3>
                 <p className="text-foreground/70">
-                  Protected payments with lightning-fast responses
+                  {t('secureFastDesc')}
                 </p>
               </CardBody>
             </Card>
@@ -76,14 +78,12 @@ export default function HomePage() {
           <div className="flex items-center justify-center gap-2 text-foreground/60 mb-4">
             <Security className="text-lg text-success-500" />
             <span className="text-sm md:text-base">
-              Powered by AI • Secure payments via Stripe • Lightning fast
-              responses
+              {t('footerText')}
             </span>
             <Speed className="text-lg text-warning-500" />
           </div>
           <p className="text-xs text-foreground/40">
-            Experience the future of online shopping with our AI-powered
-            assistant
+            {t('footerSubtext')}
           </p>
         </div>
       </footer>

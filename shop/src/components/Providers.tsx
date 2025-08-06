@@ -32,15 +32,15 @@ export default function Providers({ children, themeProps }: ProvidersProps) {
     <SessionProvider>
       <NextThemesProvider {...defaultThemeProps}>
         <AccessibilityProvider>
-          <HeroUIProvider 
+          <HeroUIProvider
             navigate={router.push}
             // Enable smooth theme transitions with accessibility considerations
-            className="transition-colors duration-300 ease-in-out"
+            className="transition-colors ease-in-out"
           >
             <ToastProvider />
-            <div className="min-h-screen transition-colors duration-300 ease-in-out bg-background text-foreground">
+            <div className="min-h-screen transition-colors ease-in-out bg-background text-foreground">
               {/* Skip to main content link for screen readers */}
-              <a 
+              <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-600 text-white px-4 py-2 rounded-lg z-50 focus-ring"
               >

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import {
   Navbar,
   NavbarBrand,
@@ -7,13 +8,16 @@ import {
   NavbarItem,
   Link as HeroLink,
 } from '@heroui/react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import UserMenu from './UserMenu';
 import ThemeToggle from './ThemeToggle';
 import AccessibilitySettings from './AccessibilitySettings';
+import LanguageSwitcher from './LanguageSwitcher';
 import { Store, ShoppingCart, AutoAwesome } from '@mui/icons-material';
 
 export default function Navigation() {
+  const t = useTranslations('Navigation');
+
   return (
     <Navbar
       isBordered
@@ -21,7 +25,7 @@ export default function Navigation() {
       classNames={{
         base: 'bg-background/70 backdrop-blur-md border-divider',
         wrapper: 'px-4 sm:px-6',
-        brand: 'hover-lift',
+        brand: 'hover-no-shadow',
         content: 'theme-transition',
       }}
     >
@@ -45,7 +49,7 @@ export default function Navigation() {
             className="flex items-center gap-2 text-foreground hover:text-primary-600 dark:hover:text-primary-400 theme-transition font-medium"
           >
             <AutoAwesome className="text-lg" />
-            AI Shopping
+            {t('aiShopping')}
           </HeroLink>
         </NavbarItem>
         <NavbarItem>
@@ -55,12 +59,15 @@ export default function Navigation() {
             className="flex items-center gap-2 text-foreground hover:text-secondary-600 dark:hover:text-secondary-400 theme-transition font-medium"
           >
             <ShoppingCart className="text-lg" />
-            Admin
+            {t('admin')}
           </HeroLink>
         </NavbarItem>
       </NavbarContent>
 
       <NavbarContent justify="end" className="gap-2">
+        <NavbarItem>
+          <LanguageSwitcher />
+        </NavbarItem>
         <NavbarItem>
           <AccessibilitySettings />
         </NavbarItem>

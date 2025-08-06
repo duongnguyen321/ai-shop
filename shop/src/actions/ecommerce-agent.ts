@@ -6,7 +6,7 @@ import { AgentExecutor, createToolCallingAgent } from 'langchain/agents';
 // Remove unused streamText import
 import { tool } from '@langchain/core/tools';
 import { z } from 'zod';
-import { auth } from '../../../auth';
+import { auth } from '../../auth';
 import prisma from '@/prisma';
 import { Prisma, ProductStatus, OrderStatus } from '@prisma/client';
 import { Decimal } from '@prisma/client/runtime/library';

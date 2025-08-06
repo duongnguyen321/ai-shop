@@ -1,0 +1,34 @@
+{
+  "HomePage": {
+    "title": "Global Shop AI Assistant",
+    "welcome": "Shop smarter with AI - Browse, buy, and manage orders through intelligent conversation",
+    "about": "Go to the about page",
+    "aiPowered": "AI-Powered",
+    "aiPoweredDesc": "Smart recommendations tailored to your needs",
+    "easyShopping": "Easy Shopping",
+    "easyShoppingDesc": "Browse and buy through natural conversation",
+    "secureFast": "Secure & Fast",
+    "secureFastDesc": "Protected payments with lightning-fast responses",
+    "footerText": "Powered by AI • Secure payments via Stripe • Lightning fast responses",
+    "footerSubtext": "Experience the future of online shopping with our AI-powered assistant"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "contact": "Contact",
+    "aiShopping": "AI Shopping",
+    "admin": "Admin"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm"
+  }
+}
