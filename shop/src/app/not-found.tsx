@@ -1,3 +1,5 @@
+'use client';
+
 import BackHome from '@/components/BackHome';
 import Loading from '@/components/Loading';
 import { MAIN_URL } from '@/configs/site.config';
@@ -19,7 +21,7 @@ export function generateMetadata({ status = 404 }) {
 }
 const NotFound = ({ status = 404 }) => {
   return (
-    <>
+    <div className="flex flex-col items-center justify-center h-screen">
       <Loading
         message={status.toString()}
         description={
@@ -29,7 +31,7 @@ const NotFound = ({ status = 404 }) => {
         }
       />
       <BackHome isError />
-    </>
+    </div>
   );
 };
 

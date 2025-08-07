@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Card,
   CardBody,
@@ -25,9 +26,9 @@ import {
   SelectItem,
   Image,
   Pagination,
-  Spinner
+  Spinner,
 } from '@heroui/react';
-import { useSession } from 'next-auth/react';
+// import { useSession } from 'next-auth/react';
 import {
   getProducts,
   getProductById,
@@ -36,14 +37,17 @@ import {
   updateProductStatus,
   deleteProduct,
   getProductCategories,
-  AdminProduct
+  AdminProduct,
 } from '@/actions/admin-products';
 import { ProductStatus } from '@prisma/client';
+import Text from '@/components/Text';
 
 type Product = AdminProduct;
 
 export default function AdminProductsPage() {
-  const { data: _session } = useSession();
+  // const { data: _session } = useSession();
+  const t = useTranslations('Admin');
+  const tCommon = useTranslations('Common');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -53,13 +57,15 @@ export default function AdminProductsPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
-  const [categories, setCategories] = useState<{ id: string; name: string; slug: string; productCount: number }[]>([]);
+  const [categories, setCategories] = useState<
+    { id: string; name: string; slug: string; productCount: number }[]
+  >([]);
   const [isEditing, setIsEditing] = useState(false);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const { 
-    isOpen: isNewProductOpen, 
-    onOpen: onNewProductOpen, 
-    onOpenChange: onNewProductChange 
+  const {
+    isOpen: isNewProductOpen,
+    onOpen: onNewProductOpen,
+    onOpenChange: onNewProductChange,
   } = useDisclosure();
 
   // Fetch products and categories from database
@@ -73,11 +79,11 @@ export default function AdminProductsPage() {
             category: categoryFilter,
             status: statusFilter,
             page,
-            limit: 20
+            limit: 20,
           }),
-          getProductCategories()
+          getProductCategories(),
         ]);
-        
+
         setProducts(productsResponse.products);
         setTotalPages(productsResponse.totalPages);
         setTotalCount(productsResponse.totalCount);
@@ -92,7 +98,10 @@ export default function AdminProductsPage() {
     fetchData();
   }, [page, searchQuery, categoryFilter, statusFilter]);
 
-  const handleProductAction = async (product: Product, action: 'view' | 'edit' | 'delete' | 'toggle_status') => {
+  const handleProductAction = async (
+    product: Product,
+    action: 'view' | 'edit' | 'delete' | 'toggle_status'
+  ) => {
     if (action === 'view') {
       try {
         const productData = await getProductById(product.id);
@@ -117,7 +126,10 @@ export default function AdminProductsPage() {
       }
     } else if (action === 'toggle_status') {
       try {
-        const newStatus = product.status === ProductStatus.active ? ProductStatus.inactive : ProductStatus.active;
+        const newStatus =
+          product.status === ProductStatus.active
+            ? ProductStatus.inactive
+            : ProductStatus.active;
         await updateProductStatus(product.id, newStatus);
         // Refresh products list
         refreshProductsList();
@@ -144,7 +156,7 @@ export default function AdminProductsPage() {
         category: categoryFilter,
         status: statusFilter,
         page,
-        limit: 20
+        limit: 20,
       });
       setProducts(response.products);
       setTotalPages(response.totalPages);
@@ -156,33 +168,44 @@ export default function AdminProductsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'success';
-      case 'inactive': return 'warning';
-      case 'out_of_stock': return 'danger';
-      default: return 'default';
+      case 'active':
+        return 'success';
+      case 'inactive':
+        return 'warning';
+      case 'out_of_stock':
+        return 'danger';
+      default:
+        return 'default';
     }
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'laptops': return 'primary';
-      case 'smartphones': return 'secondary';
-      case 'audio': return 'warning';
-      default: return 'default';
+      case 'laptops':
+        return 'primary';
+      case 'smartphones':
+        return 'secondary';
+      case 'audio':
+        return 'warning';
+      default:
+        return 'default';
     }
   };
 
-  const filteredProducts = products.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         product.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = categoryFilter === 'all' || product.category === categoryFilter;
-    const matchesStatus = statusFilter === 'all' || product.status === statusFilter;
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory =
+      categoryFilter === 'all' || product.category === categoryFilter;
+    const matchesStatus =
+      statusFilter === 'all' || product.status === statusFilter;
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
   const handleSaveProduct = async () => {
     if (!selectedProduct) return;
-    
+
     try {
       await updateProduct({
         id: selectedProduct.id,
@@ -191,9 +214,9 @@ export default function AdminProductsPage() {
         price: selectedProduct.price,
         stock: selectedProduct.stock,
         categoryId: selectedProduct.categoryId || undefined,
-        status: selectedProduct.status
+        status: selectedProduct.status,
       });
-      
+
       // Refresh products list
       refreshProductsList();
       onOpenChange();
@@ -213,7 +236,9 @@ export default function AdminProductsPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Product Management</h1>
+        <Text as="h1" className="text-2xl font-bold text-gray-900">
+          Product Management
+        </Text>
         <div className="flex gap-3">
           <div className="text-sm text-gray-600">
             Total Products: {totalCount}
@@ -229,37 +254,41 @@ export default function AdminProductsPage() {
         <CardBody>
           <div className="flex gap-4 items-end">
             <Input
-              label="Search Products"
-              placeholder="Search by name or description..."
+              label={t('searchProducts')}
+              placeholder={t('searchProductsPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1"
             />
             <Select
-              label="Category"
-              placeholder="Filter by category"
+              label={tCommon('category')}
+              placeholder={t('filterByCategory')}
               selectedKeys={categoryFilter !== 'all' ? [categoryFilter] : []}
-              onSelectionChange={(keys) => setCategoryFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setCategoryFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
               <>
-                <SelectItem key="all">All Categories</SelectItem>
-                {categories.map(category => (
+                <SelectItem key="all">{t('allCategories')}</SelectItem>
+                {categories.map((category) => (
                   <SelectItem key={category.id}>{category.name}</SelectItem>
                 ))}
               </>
             </Select>
             <Select
-              label="Status"
-              placeholder="Filter by status"
+              label={t('status')}
+              placeholder={t('filterByStatus')}
               selectedKeys={statusFilter !== 'all' ? [statusFilter] : []}
-              onSelectionChange={(keys) => setStatusFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setStatusFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
-              <SelectItem key="all">All Status</SelectItem>
-              <SelectItem key="active">Active</SelectItem>
-              <SelectItem key="inactive">Inactive</SelectItem>
-              <SelectItem key="out_of_stock">Out of Stock</SelectItem>
+              <SelectItem key="all">{t('allStatus')}</SelectItem>
+              <SelectItem key="active">{t('active')}</SelectItem>
+              <SelectItem key="inactive">{t('inactive')}</SelectItem>
+              <SelectItem key="out_of_stock">{t('outOfStock')}</SelectItem>
             </Select>
           </div>
         </CardBody>
@@ -268,18 +297,20 @@ export default function AdminProductsPage() {
       {/* Products Table */}
       <Card>
         <CardHeader>
-          <h3 className="text-lg font-semibold">Products ({filteredProducts.length})</h3>
+          <Text as="h3" className="text-lg font-semibold">
+            {t('products')} ({filteredProducts.length.toString()})
+          </Text>
         </CardHeader>
         <CardBody className="p-0">
           <Table aria-label="Products table">
             <TableHeader>
-              <TableColumn>PRODUCT</TableColumn>
-              <TableColumn>CATEGORY</TableColumn>
-              <TableColumn>PRICE</TableColumn>
-              <TableColumn>STOCK</TableColumn>
-              <TableColumn>STATUS</TableColumn>
-              <TableColumn>SALES</TableColumn>
-              <TableColumn>ACTIONS</TableColumn>
+              <TableColumn>{t('product')}</TableColumn>
+              <TableColumn>{t('category')}</TableColumn>
+              <TableColumn>{t('price')}</TableColumn>
+              <TableColumn>{t('stock')}</TableColumn>
+              <TableColumn>{t('status')}</TableColumn>
+              <TableColumn>{t('sales')}</TableColumn>
+              <TableColumn>{t('actions')}</TableColumn>
             </TableHeader>
             <TableBody>
               {filteredProducts.map((product) => (
@@ -302,18 +333,30 @@ export default function AdminProductsPage() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Chip color={getCategoryColor(product.category)} variant="flat" size="sm">
+                    <Chip
+                      color={getCategoryColor(product.category)}
+                      variant="flat"
+                      size="sm"
+                    >
                       {product.category}
                     </Chip>
                   </TableCell>
                   <TableCell>${product.price.toFixed(2)}</TableCell>
                   <TableCell>
-                    <span className={product.stock === 0 ? 'text-red-600 font-medium' : ''}>
+                    <span
+                      className={
+                        product.stock === 0 ? 'text-red-600 font-medium' : ''
+                      }
+                    >
                       {product.stock}
                     </span>
                   </TableCell>
                   <TableCell>
-                    <Chip color={getStatusColor(product.status)} variant="flat" size="sm">
+                    <Chip
+                      color={getStatusColor(product.status)}
+                      variant="flat"
+                      size="sm"
+                    >
                       {product.status.replace('_', ' ')}
                     </Chip>
                   </TableCell>
@@ -325,22 +368,28 @@ export default function AdminProductsPage() {
                         variant="light"
                         onPress={() => handleProductAction(product, 'view')}
                       >
-                        View
+                        {t('view')}
                       </Button>
                       <Button
                         size="sm"
                         variant="light"
                         onPress={() => handleProductAction(product, 'edit')}
                       >
-                        Edit
+                        {t('edit')}
                       </Button>
                       <Button
                         size="sm"
-                        color={product.status === 'active' ? 'warning' : 'success'}
+                        color={
+                          product.status === 'active' ? 'warning' : 'success'
+                        }
                         variant="light"
-                        onPress={() => handleProductAction(product, 'toggle_status')}
+                        onPress={() =>
+                          handleProductAction(product, 'toggle_status')
+                        }
                       >
-                        {product.status === 'active' ? 'Disable' : 'Enable'}
+                        {product.status === 'active'
+                          ? t('disable')
+                          : t('enable')}
                       </Button>
                     </div>
                   </TableCell>
@@ -354,11 +403,7 @@ export default function AdminProductsPage() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center">
-          <Pagination
-            total={totalPages}
-            page={page}
-            onChange={setPage}
-          />
+          <Pagination total={totalPages} page={page} onChange={setPage} />
         </div>
       )}
 
@@ -368,7 +413,7 @@ export default function AdminProductsPage() {
           {(onClose) => (
             <>
               <ModalHeader>
-                {isEditing ? 'Edit Product' : 'Product Details'}
+                {isEditing ? t('editProduct') : t('productDetails')}
               </ModalHeader>
               <ModalBody>
                 {selectedProduct && (
@@ -378,42 +423,75 @@ export default function AdminProductsPage() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-4">
                           <Image
-                            src={selectedProduct.images[0] || '/placeholder-product.jpg'}
+                            src={
+                              selectedProduct.images[0] ||
+                              '/placeholder-product.jpg'
+                            }
                             alt={selectedProduct.name}
                             width={120}
                             height={120}
                             className="object-cover rounded-lg"
                           />
                           <div className="flex-1">
-                            <h3 className="text-xl font-semibold">{selectedProduct.name}</h3>
-                            <p className="text-gray-600 mt-2">{selectedProduct.description}</p>
+                            <h3 className="text-xl font-semibold">
+                              {selectedProduct.name}
+                            </h3>
+                            <p className="text-gray-600 mt-2">
+                              {selectedProduct.description}
+                            </p>
                             <div className="flex gap-2 mt-3">
-                              <Chip color={getCategoryColor(selectedProduct.category)} variant="flat">
+                              <Chip
+                                color={getCategoryColor(
+                                  selectedProduct.category
+                                )}
+                                variant="flat"
+                              >
                                 {selectedProduct.category}
                               </Chip>
-                              <Chip color={getStatusColor(selectedProduct.status)} variant="flat">
+                              <Chip
+                                color={getStatusColor(selectedProduct.status)}
+                                variant="flat"
+                              >
                                 {selectedProduct.status.replace('_', ' ')}
                               </Chip>
                             </div>
                           </div>
                         </div>
-                        
+
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <p className="text-sm font-medium text-gray-700">Price</p>
-                            <p className="text-lg font-semibold">${selectedProduct.price.toFixed(2)}</p>
+                            <p className="text-sm font-medium text-gray-700">
+                              {tCommon('price')}
+                            </p>
+                            <p className="text-lg font-semibold">
+                              ${selectedProduct.price.toFixed(2)}
+                            </p>
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-700">Stock</p>
-                            <p className="text-lg font-semibold">{selectedProduct.stock}</p>
+                            <p className="text-sm font-medium text-gray-700">
+                              {t('stock')}
+                            </p>
+                            <p className="text-lg font-semibold">
+                              {selectedProduct.stock}
+                            </p>
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-700">Total Sales</p>
-                            <p className="text-lg font-semibold">{selectedProduct.sales}</p>
+                            <p className="text-sm font-medium text-gray-700">
+                              {t('totalSales')}
+                            </p>
+                            <p className="text-lg font-semibold">
+                              {selectedProduct.sales}
+                            </p>
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-700">Created</p>
-                            <p className="text-gray-900">{new Date(selectedProduct.createdAt).toLocaleDateString()}</p>
+                            <p className="text-sm font-medium text-gray-700">
+                              {t('created')}
+                            </p>
+                            <p className="text-gray-900">
+                              {new Date(
+                                selectedProduct.createdAt
+                              ).toLocaleDateString()}
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -421,55 +499,105 @@ export default function AdminProductsPage() {
                       // Edit Mode
                       <div className="space-y-4">
                         <Input
-                          label="Product Name"
+                          label={t('productName')}
                           value={selectedProduct.name}
-                          onChange={(e) => setSelectedProduct(prev => prev ? { ...prev, name: e.target.value } : prev)}
+                          onChange={(e) =>
+                            setSelectedProduct((prev) =>
+                              prev ? { ...prev, name: e.target.value } : prev
+                            )
+                          }
                         />
                         <Textarea
-                          label="Description"
+                          label={tCommon('description')}
                           value={selectedProduct.description}
-                          onChange={(e) => setSelectedProduct(prev => prev ? { ...prev, description: e.target.value } : prev)}
+                          onChange={(e) =>
+                            setSelectedProduct((prev) =>
+                              prev
+                                ? { ...prev, description: e.target.value }
+                                : prev
+                            )
+                          }
                         />
                         <div className="grid grid-cols-2 gap-4">
                           <Input
                             type="number"
-                            label="Price ($)"
+                            label={`${tCommon('price')} ($)`}
                             value={selectedProduct.price.toString()}
-                            onChange={(e) => setSelectedProduct(prev => prev ? { ...prev, price: parseFloat(e.target.value) || 0 } : prev)}
+                            onChange={(e) =>
+                              setSelectedProduct((prev) =>
+                                prev
+                                  ? {
+                                      ...prev,
+                                      price: parseFloat(e.target.value) || 0,
+                                    }
+                                  : prev
+                              )
+                            }
                           />
                           <Input
                             type="number"
-                            label="Stock"
+                            label={t('stock')}
                             value={selectedProduct.stock.toString()}
-                            onChange={(e) => setSelectedProduct(prev => prev ? { ...prev, stock: parseInt(e.target.value) || 0 } : prev)}
+                            onChange={(e) =>
+                              setSelectedProduct((prev) =>
+                                prev
+                                  ? {
+                                      ...prev,
+                                      stock: parseInt(e.target.value) || 0,
+                                    }
+                                  : prev
+                              )
+                            }
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                           <Select
-                            label="Category"
-                            selectedKeys={selectedProduct.categoryId ? [selectedProduct.categoryId] : []}
+                            label={tCommon('category')}
+                            selectedKeys={
+                              selectedProduct.categoryId
+                                ? [selectedProduct.categoryId]
+                                : []
+                            }
                             onSelectionChange={(keys) => {
                               const categoryId = Array.from(keys)[0] as string;
-                              const category = categories.find(c => c.id === categoryId)?.name || 'Uncategorized';
-                              setSelectedProduct(prev => prev ? { ...prev, categoryId, category } : prev);
+                              const category =
+                                categories.find((c) => c.id === categoryId)
+                                  ?.name || 'Uncategorized';
+                              setSelectedProduct((prev) =>
+                                prev ? { ...prev, categoryId, category } : prev
+                              );
                             }}
                           >
-                            {categories.map(category => (
-                              <SelectItem key={category.id}>{category.name}</SelectItem>
+                            {categories.map((category) => (
+                              <SelectItem key={category.id}>
+                                {category.name}
+                              </SelectItem>
                             ))}
                           </Select>
                           <Select
-                            label="Status"
+                            label={t('status')}
                             selectedKeys={[selectedProduct.status]}
                             onSelectionChange={(keys) => {
-                              const status = Array.from(keys)[0] as ProductStatus;
-                              setSelectedProduct(prev => prev ? { ...prev, status } : prev);
+                              const status = Array.from(
+                                keys
+                              )[0] as ProductStatus;
+                              setSelectedProduct((prev) =>
+                                prev ? { ...prev, status } : prev
+                              );
                             }}
                           >
-                            <SelectItem key={ProductStatus.active}>Active</SelectItem>
-                            <SelectItem key={ProductStatus.inactive}>Inactive</SelectItem>
-                            <SelectItem key={ProductStatus.out_of_stock}>Out of Stock</SelectItem>
-                            <SelectItem key={ProductStatus.discontinued}>Discontinued</SelectItem>
+                            <SelectItem key={ProductStatus.active}>
+                              {t('active')}
+                            </SelectItem>
+                            <SelectItem key={ProductStatus.inactive}>
+                              {t('inactive')}
+                            </SelectItem>
+                            <SelectItem key={ProductStatus.out_of_stock}>
+                              {t('outOfStock')}
+                            </SelectItem>
+                            <SelectItem key={ProductStatus.discontinued}>
+                              {t('discontinued')}
+                            </SelectItem>
                           </Select>
                         </div>
                       </div>
@@ -481,19 +609,19 @@ export default function AdminProductsPage() {
                 {isEditing ? (
                   <>
                     <Button variant="light" onPress={onClose}>
-                      Cancel
+                      {tCommon('cancel')}
                     </Button>
                     <Button color="primary" onPress={handleSaveProduct}>
-                      Save Changes
+                      {t('saveChanges')}
                     </Button>
                   </>
                 ) : (
                   <>
                     <Button variant="light" onPress={onClose}>
-                      Close
+                      {tCommon('close')}
                     </Button>
                     <Button onPress={() => setIsEditing(true)}>
-                      Edit Product
+                      {t('editProduct')}
                     </Button>
                   </>
                 )}
@@ -504,21 +632,38 @@ export default function AdminProductsPage() {
       </Modal>
 
       {/* New Product Modal */}
-      <Modal isOpen={isNewProductOpen} onOpenChange={onNewProductChange} size="2xl">
+      <Modal
+        isOpen={isNewProductOpen}
+        onOpenChange={onNewProductChange}
+        size="2xl"
+      >
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader>Add New Product</ModalHeader>
+              <ModalHeader>{t('addNewProduct')}</ModalHeader>
               <ModalBody>
                 <div className="space-y-4">
-                  <Input label="Product Name" placeholder="Enter product name" />
-                  <Textarea label="Description" placeholder="Enter product description" />
+                  <Input
+                    label={t('productName')}
+                    placeholder={t('enterProductName')}
+                  />
+                  <Textarea
+                    label={tCommon('description')}
+                    placeholder={t('enterProductDescription')}
+                  />
                   <div className="grid grid-cols-2 gap-4">
-                    <Input type="number" label="Price ($)" placeholder="0.00" />
-                    <Input type="number" label="Stock" placeholder="0" />
+                    <Input
+                      type="number"
+                      label={`${tCommon('price')} ($)`}
+                      placeholder="0.00"
+                    />
+                    <Input type="number" label={t('stock')} placeholder="0" />
                   </div>
-                  <Select label="Category" placeholder="Select category">
-                    {categories.map(category => (
+                  <Select
+                    label={tCommon('category')}
+                    placeholder={t('selectCategory')}
+                  >
+                    {categories.map((category) => (
                       <SelectItem key={category.id}>{category.name}</SelectItem>
                     ))}
                   </Select>
@@ -526,10 +671,10 @@ export default function AdminProductsPage() {
               </ModalBody>
               <ModalFooter>
                 <Button variant="light" onPress={onClose}>
-                  Cancel
+                  {tCommon('cancel')}
                 </Button>
                 <Button color="primary" onPress={onClose}>
-                  Create Product
+                  {t('createProduct')}
                 </Button>
               </ModalFooter>
             </>

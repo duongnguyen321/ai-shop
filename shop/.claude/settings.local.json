@@ -25,7 +25,12 @@
       "mcp__serena__replace_symbol_body",
       "mcp__serena__get_symbols_overview",
       "mcp__serena__read_memory",
-      "Bash(sed:*)"
+      "Bash(sed:*)",
+      "mcp__serena__activate_project",
+      "Bash(echo $?)",
+      "Bash(git add:*)",
+      "mcp__serena__think_about_whether_you_are_done",
+      "mcp__serena__replace_regex"
     ],
     "deny": []
   }

@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 
 function statusRes(status: number): string {
   const statusMessages: { [key: number]: string } = {
-
     200: 'Success',
     201: 'Created',
     202: 'Accepted',
@@ -22,7 +21,7 @@ function statusRes(status: number): string {
     501: 'Not Implemented',
     503: 'Service Unavailable',
     504: 'Gateway Timeout',
-    511: 'Network Authentication Required'
+    511: 'Network Authentication Required',
   };
 
   return statusMessages[status] || statusMessages[500];
@@ -37,7 +36,7 @@ function response(
       [key: string]: any;
     } | null;
   },
-  init?: ResponseInit | {}
+  init?: ResponseInit
 ) {
   if (!body.message) {
     body.message = statusRes(body.status);

@@ -1,5 +1,5 @@
 'use client';
-import { Button } from "@heroui/react";
+import { Button } from '@heroui/react';
 import { useRouter } from 'next/navigation';
 
 export default function BackHome({
@@ -29,7 +29,7 @@ export default function BackHome({
         }
       }}
     >
-      {children ? children : 'Trang chủ'}
+      {children ? children : 'Back to Home'}
     </Button>
   );
 }

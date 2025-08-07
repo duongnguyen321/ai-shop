@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
+import {useTranslations} from 'next-intl';
 import { Button, Textarea, Card, CardBody, Avatar, Chip } from '@heroui/react';
 import { runEcommerceAgent } from '../actions/ecommerce-agent';
 import mdToHtml from '@/helpers/markdown';
@@ -17,26 +18,30 @@ interface Message {
   status?: 'pending' | 'completed' | 'error';
 }
 
-const SUGGESTIONS = [
-  'Show me laptops under $1000',
-  'I need a smartphone with good camera',
-  'Add wireless headphones to cart',
-  "What's the status of my last order?",
-  'Help me checkout my cart',
-  'Show my order history',
-  'I want to update my shipping address',
-];
+// Move SUGGESTIONS inside component to access translations
 
 export default function AIChatInterface() {
   const { data: session } = useSession();
+  const t = useTranslations('Chat');
+  
+  const SUGGESTIONS = [
+    t('suggestions.laptops'),
+    t('suggestions.smartphone'),
+    t('suggestions.headphones'),
+    t('suggestions.orderStatus'),
+    t('suggestions.checkout'),
+    t('suggestions.orderHistory'),
+    t('suggestions.updateAddress'),
+  ];
+  
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
       role: 'assistant',
-      content: `Hello! I'm your AI shopping assistant. I can help you browse products, manage your cart, complete purchases, track orders, and more. Just tell me what you're looking for!${
+      content: `${t('welcome')}${
         session
-          ? ` Welcome back, ${session.user?.name || 'there'}!`
-          : ' Please sign in to access personalized features like cart and order management.'
+          ? ` ${t('welcomeBack', {name: session.user?.name || t('there')})}!`
+          : ` ${t('signInPrompt')}`
       }`,
       timestamp: new Date(),
     },
@@ -87,7 +92,7 @@ export default function AIChatInterface() {
         role: 'assistant',
         content: result.success
           ? result.message
-          : result.error || 'I encountered an error processing your request.',
+          : result.error || t('errorProcessing'),
         timestamp: new Date(),
       };
 
@@ -99,8 +104,7 @@ export default function AIChatInterface() {
         {
           id: Date.now().toString(),
           role: 'assistant',
-          content:
-            'I apologize, but I encountered an error processing your request. Please try again or rephrase your question.',
+          content: t('errorApology'),
           timestamp: new Date(),
         },
       ]);
@@ -231,7 +235,7 @@ export default function AIChatInterface() {
                       ></div>
                     </div>
                     <span className="text-gray-600 text-sm">
-                      AI is thinking...
+                      {t('loading')}
                     </span>
                   </div>
                 </div>
@@ -246,7 +250,7 @@ export default function AIChatInterface() {
       {/* Suggestions */}
       {messages.length <= 1 && (
         <div className="mb-6">
-          <p className="text-sm text-gray-600 mb-3">Try asking me about:</p>
+          <p className="text-sm text-gray-600 mb-3">{t('tryAsking')}</p>
           <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((suggestion, index) => (
               <button
@@ -267,7 +271,7 @@ export default function AIChatInterface() {
           ref={textareaRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask me anything about products, orders, or shopping..."
+          placeholder={t('placeholder')}
           minRows={3}
           maxRows={6}
           className="w-full"
@@ -282,7 +286,7 @@ export default function AIChatInterface() {
 
         <div className="flex justify-between items-center">
           <p className="text-xs text-gray-500">
-            Press Enter to send, Shift+Enter for new line
+            {t('enterToSend')}
           </p>
 
           <Button
@@ -291,7 +295,7 @@ export default function AIChatInterface() {
             disabled={!input.trim() || isLoading}
             className="px-6"
           >
-            {isLoading ? 'Sending...' : 'Send'}
+{isLoading ? t('sending') : t('send')}
           </Button>
         </div>
       </form>

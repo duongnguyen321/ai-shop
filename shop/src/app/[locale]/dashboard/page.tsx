@@ -43,18 +43,18 @@ interface DashboardStats {
 export default function DashboardPage() {
   const { data: session, status } = useSession();
   const t = useTranslations('Dashboard');
-  const tCommon = useTranslations('Common');
-  
+  // const tCommon = useTranslations('Common');
+
   const [stats, setStats] = useState<DashboardStats>({
     totalOrders: 0,
     totalSpent: 0,
-    recentOrders: []
+    recentOrders: [],
   });
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (status === 'unauthenticated') {
-      redirect({href: '/auth/signin', locale: 'vi'});
+      redirect({ href: '/auth/signin', locale: 'vi' });
     }
   }, [status]);
 
@@ -66,7 +66,7 @@ export default function DashboardPage() {
           // For now, using mock data
           setStats({
             totalOrders: 12,
-            totalSpent: 2847.50,
+            totalSpent: 2847.5,
             recentOrders: [
               {
                 id: 'ORD-2024-001',
@@ -74,19 +74,23 @@ export default function DashboardPage() {
                 status: 'delivered',
                 createdAt: new Date().toISOString(),
                 items: [
-                  { productName: 'MacBook Pro 14"', quantity: 1, price: 299.99 }
-                ]
+                  {
+                    productName: 'MacBook Pro 14"',
+                    quantity: 1,
+                    price: 299.99,
+                  },
+                ],
               },
               {
-                id: 'ORD-2024-002', 
-                total: 149.50,
+                id: 'ORD-2024-002',
+                total: 149.5,
                 status: 'shipped',
                 createdAt: new Date(Date.now() - 86400000).toISOString(),
                 items: [
-                  { productName: 'AirPods Pro', quantity: 1, price: 149.50 }
-                ]
-              }
-            ]
+                  { productName: 'AirPods Pro', quantity: 1, price: 149.5 },
+                ],
+              },
+            ],
           });
         } catch (error) {
           console.error('Failed to fetch dashboard data:', error);
@@ -103,12 +107,18 @@ export default function DashboardPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'delivered': return 'success';
-      case 'shipped': return 'primary';
-      case 'processing': return 'warning';
-      case 'pending': return 'default';
-      case 'cancelled': return 'danger';
-      default: return 'default';
+      case 'delivered':
+        return 'success';
+      case 'shipped':
+        return 'primary';
+      case 'processing':
+        return 'warning';
+      case 'pending':
+        return 'default';
+      case 'cancelled':
+        return 'danger';
+      default:
+        return 'default';
     }
   };
 
@@ -134,11 +144,16 @@ export default function DashboardPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <Text as="h1" className="text-3xl font-bold text-gray-900 dark:text-white">
+            <Text
+              as="h1"
+              className="text-3xl font-bold text-gray-900 dark:text-white"
+            >
               {t('title')}
             </Text>
             <Text as="p" className="text-gray-600 dark:text-gray-300 mt-2">
-              {`${t('welcome')}, ${session.user?.name || session.user?.email || 'User'}!`}
+              {`${t('welcome')}, ${
+                session.user?.name || session.user?.email || 'User'
+              }!`}
             </Text>
           </div>
           <Avatar
@@ -203,7 +218,10 @@ export default function DashboardPage() {
         {/* Recent Orders */}
         <Card>
           <CardHeader className="flex justify-between items-center">
-            <Text as="h3" className="text-xl font-semibold text-gray-900 dark:text-white">
+            <Text
+              as="h3"
+              className="text-xl font-semibold text-gray-900 dark:text-white"
+            >
               {t('recentOrders')}
             </Text>
             <Button variant="light" color="primary" size="sm">
@@ -226,7 +244,9 @@ export default function DashboardPage() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
                           <h4 className="font-medium text-gray-900 dark:text-white">
-                            {t('orderNumber', { orderId: order.id.split('-').pop() || 'N/A' })}
+                            {t('orderNumber', {
+                              orderId: order.id.split('-').pop() || 'N/A',
+                            })}
                           </h4>
                           <Chip
                             color={getStatusColor(order.status)}
@@ -237,10 +257,16 @@ export default function DashboardPage() {
                           </Chip>
                         </div>
                         <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-                          {t('orderDate', { date: new Date(order.createdAt).toLocaleDateString() })}
+                          {t('orderDate', {
+                            date: new Date(
+                              order.createdAt
+                            ).toLocaleDateString(),
+                          })}
                         </p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          {order.items.map(item => item.productName).join(', ')}
+                          {order.items
+                            .map((item) => item.productName)
+                            .join(', ')}
                         </p>
                       </div>
                       <div className="text-right">
@@ -260,7 +286,10 @@ export default function DashboardPage() {
         {/* Quick Actions */}
         <Card>
           <CardHeader>
-            <Text as="h3" className="text-xl font-semibold text-gray-900 dark:text-white">
+            <Text
+              as="h3"
+              className="text-xl font-semibold text-gray-900 dark:text-white"
+            >
               Quick Actions
             </Text>
           </CardHeader>
@@ -272,9 +301,7 @@ export default function DashboardPage() {
               <Button color="secondary" variant="flat">
                 {t('profileSettings')}
               </Button>
-              <Button variant="flat">
-                Continue Shopping
-              </Button>
+              <Button variant="flat">Continue Shopping</Button>
             </div>
           </CardBody>
         </Card>

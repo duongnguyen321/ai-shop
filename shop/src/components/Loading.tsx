@@ -7,17 +7,19 @@ import Text from './Text';
  * @param description - the description to display in the alert
  */
 export default function Loading({
-  message = 'Đang xử lý...',
-  description = message,
+  message,
+  description,
 }: {
   message?: string;
   description?: string;
 }) {
+  const defaultMessage = message || 'Loading...';
+  const defaultDescription = description || defaultMessage;
   return (
     <div className="flex flex-col items-center justify-center h-screen">
-      <Text as={'p'} title={message} />
+      <Text as={'p'} title={defaultMessage} />
       <Spinner />
-      <Text as={'i'} title={description} />
+      <Text as={'i'} title={defaultDescription} />
     </div>
   );
 }

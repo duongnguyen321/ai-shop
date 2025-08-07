@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Modal,
   ModalContent,
@@ -16,6 +17,7 @@ import {
 } from '@heroui/react';
 import { Accessibility, Settings } from '@mui/icons-material';
 import { useAccessibility } from './AccessibilityProvider';
+import Text from './Text';
 
 interface AccessibilitySettingsProps {
   trigger?: React.ReactNode;
@@ -26,36 +28,38 @@ export default function AccessibilitySettings({
 }: AccessibilitySettingsProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { settings, updateSetting, resetSettings } = useAccessibility();
+  const t = useTranslations('Accessibility');
+  const tCommon = useTranslations('Common');
 
   const settingsConfig = [
     {
       key: 'reducedMotion' as const,
-      title: 'Reduced Motion',
-      description: 'Minimize animations and transitions for motion sensitivity',
+      title: t('reducedMotion'),
+      description: t('reducedMotionDesc'),
       icon: '🎯',
     },
     {
       key: 'highContrast' as const,
-      title: 'High Contrast',
-      description: 'Increase contrast for better visibility',
+      title: t('highContrast'),
+      description: t('highContrastDesc'),
       icon: '🔍',
     },
     {
       key: 'largeText' as const,
-      title: 'Large Text',
-      description: 'Increase text size for better readability',
+      title: t('largeText'),
+      description: t('largeTextDesc'),
       icon: '📝',
     },
     {
       key: 'focusVisible' as const,
-      title: 'Enhanced Focus',
-      description: 'Show clear focus indicators for keyboard navigation',
+      title: t('enhancedFocus'),
+      description: t('enhancedFocusDesc'),
       icon: '🎯',
     },
     {
       key: 'announcements' as const,
-      title: 'Screen Reader Announcements',
-      description: 'Announce changes to screen readers',
+      title: t('screenReaderAnnouncements'),
+      description: t('screenReaderAnnouncementsDesc'),
       icon: '🔊',
     },
   ];
@@ -76,7 +80,7 @@ export default function AccessibilitySettings({
           variant="ghost"
           onPress={onOpen}
           className="hover-lift"
-          aria-label="Open accessibility settings"
+          aria-label={t('openAccessibilitySettings')}
         >
           <Accessibility className="text-xl" />
         </Button>
@@ -100,11 +104,11 @@ export default function AccessibilitySettings({
               <ModalHeader className="flex gap-3 items-center">
                 <Accessibility className="text-2xl text-primary-600 dark:text-primary-400" />
                 <div>
-                  <h2 className="text-xl font-bold text-foreground">
-                    Accessibility Settings
-                  </h2>
+                  <Text as="h2" className="text-xl font-bold text-foreground">
+                    {t('settings')}
+                  </Text>
                   <p className="text-sm text-foreground/60 font-normal">
-                    Customize your experience for better accessibility
+                    {t('customizeExperience')}
                   </p>
                 </div>
               </ModalHeader>
@@ -145,7 +149,7 @@ export default function AccessibilitySettings({
                             base: 'theme-transition',
                             wrapper: 'theme-transition',
                           }}
-                          aria-label={`Toggle ${config.title}`}
+                          aria-label={`${t('toggle')} ${config.title}`}
                         />
                       </div>
                     </CardBody>
@@ -155,18 +159,16 @@ export default function AccessibilitySettings({
 
                 <Divider className="my-4" />
 
-                <Card className="theme-transition">
-                  <CardBody className="p-4 text-center">
+                <Card className="theme-transition h-fit overflow-visible">
+                  <CardBody className="p-4 text-center h-fit overflow-visible">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Settings className="text-lg text-foreground/60" />
                       <span className="text-sm font-medium text-foreground/80">
-                        System Preferences Detected
+                        {t('systemPreferencesDetected')}
                       </span>
                     </div>
                     <p className="text-xs text-foreground/60 mb-3">
-                      We automatically detected some of your system
-                      accessibility preferences. You can override them using the
-                      settings above.
+                      {t('systemPreferencesDesc')}
                     </p>
                     <Button
                       size="sm"
@@ -174,7 +176,7 @@ export default function AccessibilitySettings({
                       onPress={handleReset}
                       className="hover-lift text-foreground hover:text-primary-600 dark:hover:text-primary-400"
                     >
-                      Reset to System Defaults
+                      {t('resetToSystemDefaults')}
                     </Button>
                   </CardBody>
                 </Card>
@@ -186,7 +188,7 @@ export default function AccessibilitySettings({
                   onPress={onClose}
                   className="hover-lift"
                 >
-                  Close
+                  {tCommon('close')}
                 </Button>
               </ModalFooter>
             </>

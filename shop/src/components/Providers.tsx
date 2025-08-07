@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import { ThemeProviderProps } from 'next-themes/dist/types';
 import { SessionProvider } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import AccessibilityProvider from './AccessibilityProvider';
 
 export interface ProvidersProps {
@@ -15,6 +16,7 @@ export interface ProvidersProps {
 
 export default function Providers({ children, themeProps }: ProvidersProps) {
   const router = useRouter();
+  const t = useTranslations('Providers');
 
   // Default theme configuration with system detection and smooth transitions
   const defaultThemeProps: ThemeProviderProps = {
@@ -44,7 +46,7 @@ export default function Providers({ children, themeProps }: ProvidersProps) {
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-600 text-white px-4 py-2 rounded-lg z-50 focus-ring"
               >
-                Skip to main content
+                {t('skipToMainContent')}
               </a>
               {children}
             </div>

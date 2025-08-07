@@ -14,7 +14,6 @@ import {
   Spinner,
 } from '@heroui/react';
 import {
-  Dashboard,
   People,
   Inventory,
   ShoppingCart,
@@ -43,7 +42,7 @@ interface AdminStats {
 export default function AdminDashboardPage() {
   const { data: session } = useSession();
   const t = useTranslations('Admin');
-  const tCommon = useTranslations('Common');
+  // const tCommon = useTranslations('Common');
 
   const [stats, setStats] = useState<AdminStats>({
     totalUsers: 0,
@@ -52,7 +51,7 @@ export default function AdminDashboardPage() {
     totalRevenue: 0,
     pendingOrders: 0,
     lowStockProducts: 0,
-    recentActivity: []
+    recentActivity: [],
   });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -64,7 +63,7 @@ export default function AdminDashboardPage() {
           totalUsers: 1247,
           totalProducts: 156,
           totalOrders: 3892,
-          totalRevenue: 289750.50,
+          totalRevenue: 289750.5,
           pendingOrders: 23,
           lowStockProducts: 8,
           recentActivity: [
@@ -72,27 +71,27 @@ export default function AdminDashboardPage() {
               id: '1',
               type: 'order',
               message: 'New order #3893 placed by john@example.com',
-              timestamp: new Date().toISOString()
+              timestamp: new Date().toISOString(),
             },
             {
-              id: '2', 
+              id: '2',
               type: 'user',
               message: 'New user registered: jane@example.com',
-              timestamp: new Date(Date.now() - 300000).toISOString()
+              timestamp: new Date(Date.now() - 300000).toISOString(),
             },
             {
               id: '3',
               type: 'product',
               message: 'MacBook Pro stock is running low (3 remaining)',
-              timestamp: new Date(Date.now() - 600000).toISOString()
+              timestamp: new Date(Date.now() - 600000).toISOString(),
             },
             {
               id: '4',
               type: 'order',
               message: 'Order #3890 has been delivered',
-              timestamp: new Date(Date.now() - 900000).toISOString()
-            }
-          ]
+              timestamp: new Date(Date.now() - 900000).toISOString(),
+            },
+          ],
         });
       } catch (error) {
         console.error('Failed to fetch dashboard stats:', error);
@@ -106,19 +105,27 @@ export default function AdminDashboardPage() {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'order': return <ShoppingCart className="text-lg" />;
-      case 'user': return <People className="text-lg" />;
-      case 'product': return <Inventory className="text-lg" />;
-      default: return <Notifications className="text-lg" />;
+      case 'order':
+        return <ShoppingCart className="text-lg" />;
+      case 'user':
+        return <People className="text-lg" />;
+      case 'product':
+        return <Inventory className="text-lg" />;
+      default:
+        return <Notifications className="text-lg" />;
     }
   };
 
   const getActivityColor = (type: string) => {
     switch (type) {
-      case 'order': return 'primary';
-      case 'user': return 'success';
-      case 'product': return 'warning';
-      default: return 'default';
+      case 'order':
+        return 'primary';
+      case 'user':
+        return 'success';
+      case 'product':
+        return 'warning';
+      default:
+        return 'default';
     }
   };
 
@@ -135,11 +142,16 @@ export default function AdminDashboardPage() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <Text as="h1" className="text-3xl font-bold text-gray-900 dark:text-white">
+          <Text
+            as="h1"
+            className="text-3xl font-bold text-gray-900 dark:text-white"
+          >
             {t('dashboard')}
           </Text>
           <Text as="p" className="text-gray-600 dark:text-gray-300 mt-2">
-            {`Welcome back, ${session?.user?.name || 'Admin'}! Here's your business overview.`}
+            {`Welcome back, ${
+              session?.user?.name || 'Admin'
+            }! Here's your business overview.`}
           </Text>
         </div>
         <div className="text-sm text-gray-500 dark:text-gray-400">
@@ -218,33 +230,35 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card>
           <CardHeader className="flex justify-between items-center">
-            <Text as="h3" className="text-lg font-semibold">Quick Actions</Text>
+            <Text as="h3" className="text-lg font-semibold">
+              Quick Actions
+            </Text>
           </CardHeader>
           <CardBody className="space-y-3">
-            <Button 
-              as={Link} 
-              href="/admin/orders" 
-              variant="flat" 
+            <Button
+              as={Link}
+              href="/admin/orders"
+              variant="flat"
               color="primary"
               startContent={<ShoppingCart />}
               className="w-full justify-start"
             >
               {t('orderManagement')}
             </Button>
-            <Button 
-              as={Link} 
-              href="/admin/products" 
-              variant="flat" 
+            <Button
+              as={Link}
+              href="/admin/products"
+              variant="flat"
               color="warning"
               startContent={<Inventory />}
               className="w-full justify-start"
             >
               {t('productManagement')}
             </Button>
-            <Button 
-              as={Link} 
-              href="/admin/users" 
-              variant="flat" 
+            <Button
+              as={Link}
+              href="/admin/users"
+              variant="flat"
               color="secondary"
               startContent={<People />}
               className="w-full justify-start"
@@ -257,7 +271,9 @@ export default function AdminDashboardPage() {
         {/* Alerts */}
         <Card>
           <CardHeader className="flex justify-between items-center">
-            <Text as="h3" className="text-lg font-semibold">Alerts & Notifications</Text>
+            <Text as="h3" className="text-lg font-semibold">
+              Alerts & Notifications
+            </Text>
             <Chip color="danger" size="sm">
               {stats.pendingOrders + stats.lowStockProducts}
             </Chip>
@@ -274,7 +290,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
               <Inventory className="text-red-600 dark:text-red-400" />
               <div>
@@ -292,7 +308,9 @@ export default function AdminDashboardPage() {
         {/* Recent Activity */}
         <Card>
           <CardHeader>
-            <Text as="h3" className="text-lg font-semibold">Recent Activity</Text>
+            <Text as="h3" className="text-lg font-semibold">
+              Recent Activity
+            </Text>
           </CardHeader>
           <CardBody>
             <div className="space-y-3">
@@ -325,72 +343,86 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader className="flex justify-between items-center">
-            <Text as="h3" className="text-lg font-semibold">Sales Performance</Text>
+            <Text as="h3" className="text-lg font-semibold">
+              Sales Performance
+            </Text>
             <TrendingUp className="text-success-600 dark:text-success-400" />
           </CardHeader>
           <CardBody className="space-y-4">
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-gray-600 dark:text-gray-400">Monthly Goal</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Monthly Goal
+                </span>
                 <span className="text-sm font-medium">85%</span>
               </div>
-              <Progress 
-                color="success" 
-                value={85}
-                className="h-2"
-              />
+              <Progress color="success" value={85} className="h-2" />
             </div>
-            
+
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-gray-600 dark:text-gray-400">Customer Satisfaction</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Customer Satisfaction
+                </span>
                 <span className="text-sm font-medium">92%</span>
               </div>
-              <Progress 
-                color="primary" 
-                value={92}
-                className="h-2"
-              />
+              <Progress color="primary" value={92} className="h-2" />
             </div>
-            
+
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-gray-600 dark:text-gray-400">Order Fulfillment</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Order Fulfillment
+                </span>
                 <span className="text-sm font-medium">78%</span>
               </div>
-              <Progress 
-                color="warning" 
-                value={78}
-                className="h-2"
-              />
+              <Progress color="warning" value={78} className="h-2" />
             </div>
           </CardBody>
         </Card>
 
         <Card>
           <CardHeader className="flex justify-between items-center">
-            <Text as="h3" className="text-lg font-semibold">System Status</Text>
+            <Text as="h3" className="text-lg font-semibold">
+              System Status
+            </Text>
             <Assessment className="text-primary-600 dark:text-primary-400" />
           </CardHeader>
           <CardBody className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Database</span>
-              <Chip color="success" variant="flat" size="sm">Online</Chip>
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                Database
+              </span>
+              <Chip color="success" variant="flat" size="sm">
+                Online
+              </Chip>
             </div>
-            
+
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Payment Gateway</span>
-              <Chip color="success" variant="flat" size="sm">Active</Chip>
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                Payment Gateway
+              </span>
+              <Chip color="success" variant="flat" size="sm">
+                Active
+              </Chip>
             </div>
-            
+
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Email Service</span>
-              <Chip color="success" variant="flat" size="sm">Running</Chip>
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                Email Service
+              </span>
+              <Chip color="success" variant="flat" size="sm">
+                Running
+              </Chip>
             </div>
-            
+
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Cache</span>
-              <Chip color="warning" variant="flat" size="sm">High Load</Chip>
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                Cache
+              </span>
+              <Chip color="warning" variant="flat" size="sm">
+                High Load
+              </Chip>
             </div>
           </CardBody>
         </Card>

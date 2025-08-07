@@ -56,7 +56,9 @@ export interface OrdersResponse {
 }
 
 // Get all orders with filtering, searching, and pagination
-export async function getOrders(options: OrdersFilterOptions = {}): Promise<OrdersResponse> {
+export async function getOrders(
+  options: OrdersFilterOptions = {}
+): Promise<OrdersResponse> {
   try {
     const {
       search = '',
@@ -67,7 +69,7 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
       page = 1,
       limit = 20,
       sortBy = 'created_at',
-      sortOrder = 'desc'
+      sortOrder = 'desc',
     } = options;
 
     const skip = (page - 1) * limit;
@@ -80,7 +82,7 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
         { id: { contains: search, mode: 'insensitive' } },
         { user: { email: { contains: search, mode: 'insensitive' } } },
         { user: { username: { contains: search, mode: 'insensitive' } } },
-        { tracking_number: { contains: search, mode: 'insensitive' } }
+        { tracking_number: { contains: search, mode: 'insensitive' } },
       ];
     }
 
@@ -91,20 +93,24 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
     // Date filtering
     if (dateRange !== 'all' || startDate || endDate) {
       where.created_at = {};
-      
+
       if (startDate) {
         where.created_at.gte = startDate;
       }
-      
+
       if (endDate) {
         where.created_at.lte = endDate;
       }
-      
+
       if (dateRange !== 'all') {
         const now = new Date();
         switch (dateRange) {
           case 'today':
-            where.created_at.gte = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            where.created_at.gte = new Date(
+              now.getFullYear(),
+              now.getMonth(),
+              now.getDate()
+            );
             break;
           case 'week': {
             const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
@@ -112,7 +118,11 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
             break;
           }
           case 'month':
-            where.created_at.gte = new Date(now.getFullYear(), now.getMonth(), 1);
+            where.created_at.gte = new Date(
+              now.getFullYear(),
+              now.getMonth(),
+              1
+            );
             break;
           case 'year':
             where.created_at.gte = new Date(now.getFullYear(), 0, 1);
@@ -140,21 +150,21 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
           select: {
             id: true,
             username: true,
-            email: true
-          }
+            email: true,
+          },
         },
         order_items: {
           include: {
             product: {
               select: {
                 id: true,
-                name: true
-              }
-            }
-          }
-        }
+                name: true,
+              },
+            },
+          },
+        },
       },
-      orderBy
+      orderBy,
     });
 
     const totalCount = await prisma.orders.count({ where });
@@ -163,35 +173,38 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
     const revenueResult = await prisma.orders.aggregate({
       where: {
         ...where,
-        status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] }
+        status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] },
       },
       _sum: {
-        total: true
-      }
+        total: true,
+      },
     });
 
     const totalRevenue = Number(revenueResult._sum.total) || 0;
 
     // Transform orders to match AdminOrder interface
-    const adminOrders: AdminOrder[] = orders.map(order => {
-      const items: AdminOrderItem[] = order.order_items.map(item => ({
+    const adminOrders: AdminOrder[] = orders.map((order) => {
+      const items: AdminOrderItem[] = order.order_items.map((item) => ({
         productId: item.product_id,
         productName: item.product.name,
         quantity: item.quantity,
         price: Number(item.price),
-        subtotal: Number(item.subtotal)
+        subtotal: Number(item.subtotal),
       }));
 
       // Parse shipping address from JSON
       let shippingAddress = null;
-      if (order.shipping_address && typeof order.shipping_address === 'object') {
+      if (
+        order.shipping_address &&
+        typeof order.shipping_address === 'object'
+      ) {
         const addr = order.shipping_address as any;
         shippingAddress = {
           street: addr.street || '',
           city: addr.city || '',
           state: addr.state || '',
           zipCode: addr.zipCode || addr.zip_code || '',
-          country: addr.country || ''
+          country: addr.country || '',
         };
       }
 
@@ -210,7 +223,7 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
         shippingAddress,
         trackingNumber: order.tracking_number,
         createdAt: order.created_at,
-        updatedAt: order.updated_at
+        updatedAt: order.updated_at,
       };
     });
 
@@ -218,9 +231,8 @@ export async function getOrders(options: OrdersFilterOptions = {}): Promise<Orde
       orders: adminOrders,
       totalCount,
       totalPages: Math.ceil(totalCount / limit),
-      totalRevenue
+      totalRevenue,
     };
-
   } catch (error) {
     console.error('Error fetching orders:', error);
     throw new Error('Failed to fetch orders');
@@ -237,8 +249,8 @@ export async function getOrderById(id: string): Promise<AdminOrder | null> {
           select: {
             id: true,
             username: true,
-            email: true
-          }
+            email: true,
+          },
         },
         order_items: {
           include: {
@@ -246,22 +258,22 @@ export async function getOrderById(id: string): Promise<AdminOrder | null> {
               select: {
                 id: true,
                 name: true,
-                images: true
-              }
-            }
-          }
-        }
-      }
+                images: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     if (!order) return null;
 
-    const items: AdminOrderItem[] = order.order_items.map(item => ({
+    const items: AdminOrderItem[] = order.order_items.map((item) => ({
       productId: item.product_id,
       productName: item.product.name,
       quantity: item.quantity,
       price: Number(item.price),
-      subtotal: Number(item.subtotal)
+      subtotal: Number(item.subtotal),
     }));
 
     // Parse shipping address from JSON
@@ -273,7 +285,7 @@ export async function getOrderById(id: string): Promise<AdminOrder | null> {
         city: addr.city || '',
         state: addr.state || '',
         zipCode: addr.zipCode || addr.zip_code || '',
-        country: addr.country || ''
+        country: addr.country || '',
       };
     }
 
@@ -292,9 +304,8 @@ export async function getOrderById(id: string): Promise<AdminOrder | null> {
       shippingAddress,
       trackingNumber: order.tracking_number,
       createdAt: order.created_at,
-      updatedAt: order.updated_at
+      updatedAt: order.updated_at,
     };
-
   } catch (error) {
     console.error('Error fetching order:', error);
     throw new Error('Failed to fetch order');
@@ -302,17 +313,21 @@ export async function getOrderById(id: string): Promise<AdminOrder | null> {
 }
 
 // Update order status
-export async function updateOrderStatus(orderId: string, status: OrderStatus, trackingNumber?: string): Promise<void> {
+export async function updateOrderStatus(
+  orderId: string,
+  status: OrderStatus,
+  trackingNumber?: string
+): Promise<void> {
   try {
     const updateData: any = { status };
-    
+
     if (trackingNumber) {
       updateData.tracking_number = trackingNumber;
     }
 
     await prisma.orders.update({
       where: { id: orderId },
-      data: updateData
+      data: updateData,
     });
 
     revalidatePath('/admin/orders');
@@ -323,14 +338,17 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus, tr
 }
 
 // Add tracking number to order
-export async function addTrackingNumber(orderId: string, trackingNumber: string): Promise<void> {
+export async function addTrackingNumber(
+  orderId: string,
+  trackingNumber: string
+): Promise<void> {
   try {
     await prisma.orders.update({
       where: { id: orderId },
-      data: { 
+      data: {
         tracking_number: trackingNumber,
-        status: OrderStatus.shipped
-      }
+        status: OrderStatus.shipped,
+      },
     });
 
     revalidatePath('/admin/orders');
@@ -341,13 +359,16 @@ export async function addTrackingNumber(orderId: string, trackingNumber: string)
 }
 
 // Cancel order
-export async function cancelOrder(orderId: string, _reason?: string): Promise<void> {
+export async function cancelOrder(
+  orderId: string
+  // _reason?: string
+): Promise<void> {
   try {
     await prisma.$transaction(async (tx) => {
       // Update order status
       await tx.orders.update({
         where: { id: orderId },
-        data: { status: OrderStatus.cancelled }
+        data: { status: OrderStatus.cancelled },
       });
 
       // Restore product stock
@@ -355,8 +376,8 @@ export async function cancelOrder(orderId: string, _reason?: string): Promise<vo
         where: { order_id: orderId },
         select: {
           product_id: true,
-          quantity: true
-        }
+          quantity: true,
+        },
       });
 
       for (const item of orderItems) {
@@ -364,9 +385,9 @@ export async function cancelOrder(orderId: string, _reason?: string): Promise<vo
           where: { id: item.product_id },
           data: {
             stock: {
-              increment: item.quantity
-            }
-          }
+              increment: item.quantity,
+            },
+          },
         });
       }
     });
@@ -379,13 +400,16 @@ export async function cancelOrder(orderId: string, _reason?: string): Promise<vo
 }
 
 // Refund order
-export async function refundOrder(orderId: string, _amount?: number): Promise<void> {
+export async function refundOrder(
+  orderId: string
+  // _amount?: number
+): Promise<void> {
   try {
     await prisma.$transaction(async (tx) => {
       // Update order status
       await tx.orders.update({
         where: { id: orderId },
-        data: { status: OrderStatus.refunded }
+        data: { status: OrderStatus.refunded },
       });
 
       // Restore product stock
@@ -393,8 +417,8 @@ export async function refundOrder(orderId: string, _amount?: number): Promise<vo
         where: { order_id: orderId },
         select: {
           product_id: true,
-          quantity: true
-        }
+          quantity: true,
+        },
       });
 
       for (const item of orderItems) {
@@ -402,9 +426,9 @@ export async function refundOrder(orderId: string, _amount?: number): Promise<vo
           where: { id: item.product_id },
           data: {
             stock: {
-              increment: item.quantity
-            }
-          }
+              increment: item.quantity,
+            },
+          },
         });
       }
     });
@@ -425,24 +449,24 @@ export async function getOrderStats() {
       processingOrders,
       shippedOrders,
       deliveredOrders,
-      cancelledOrders
+      cancelledOrders,
     ] = await Promise.all([
       prisma.orders.count(),
       prisma.orders.count({ where: { status: OrderStatus.pending } }),
       prisma.orders.count({ where: { status: OrderStatus.processing } }),
       prisma.orders.count({ where: { status: OrderStatus.shipped } }),
       prisma.orders.count({ where: { status: OrderStatus.delivered } }),
-      prisma.orders.count({ where: { status: OrderStatus.cancelled } })
+      prisma.orders.count({ where: { status: OrderStatus.cancelled } }),
     ]);
 
     // Revenue statistics
     const revenueStats = await prisma.orders.aggregate({
       where: {
-        status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] }
+        status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] },
       },
       _sum: {
-        total: true
-      }
+        total: true,
+      },
     });
 
     const totalRevenue = Number(revenueStats._sum.total) || 0;
@@ -453,11 +477,11 @@ export async function getOrderStats() {
     const monthlyRevenueStats = await prisma.orders.aggregate({
       where: {
         status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] },
-        created_at: { gte: monthStart }
+        created_at: { gte: monthStart },
       },
       _sum: {
-        total: true
-      }
+        total: true,
+      },
     });
 
     const monthlyRevenue = Number(monthlyRevenueStats._sum.total) || 0;
@@ -473,25 +497,28 @@ export async function getOrderStats() {
         email: true,
         orders: {
           where: {
-            status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] }
+            status: { notIn: [OrderStatus.cancelled, OrderStatus.refunded] },
           },
           select: {
-            total: true
-          }
-        }
+            total: true,
+          },
+        },
       },
-      take: 5
+      take: 5,
     });
 
     const topCustomersWithStats = topCustomers
-      .map(customer => ({
+      .map((customer) => ({
         id: customer.id,
         name: customer.username || 'N/A',
         email: customer.email,
         orderCount: customer.orders.length,
-        totalSpent: customer.orders.reduce((sum, order) => sum + Number(order.total), 0)
+        totalSpent: customer.orders.reduce(
+          (sum, order) => sum + Number(order.total),
+          0
+        ),
       }))
-      .filter(customer => customer.orderCount > 0)
+      .filter((customer) => customer.orderCount > 0)
       .sort((a, b) => b.totalSpent - a.totalSpent)
       .slice(0, 5);
 
@@ -511,8 +538,8 @@ export async function getOrderStats() {
         { status: 'processing', count: processingOrders },
         { status: 'shipped', count: shippedOrders },
         { status: 'delivered', count: deliveredOrders },
-        { status: 'cancelled', count: cancelledOrders }
-      ]
+        { status: 'cancelled', count: cancelledOrders },
+      ],
     };
   } catch (error) {
     console.error('Error fetching order stats:', error);
@@ -530,25 +557,28 @@ export async function getRecentOrders(limit: number = 10) {
         user: {
           select: {
             username: true,
-            email: true
-          }
+            email: true,
+          },
         },
         order_items: {
           select: {
-            quantity: true
-          }
-        }
-      }
+            quantity: true,
+          },
+        },
+      },
     });
 
-    return orders.map(order => ({
+    return orders.map((order) => ({
       id: order.id,
       userEmail: order.user.email,
       userName: order.user.username,
       total: Number(order.total),
       status: order.status,
-      itemCount: order.order_items.reduce((sum, item) => sum + item.quantity, 0),
-      createdAt: order.created_at
+      itemCount: order.order_items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      ),
+      createdAt: order.created_at,
     }));
   } catch (error) {
     console.error('Error fetching recent orders:', error);

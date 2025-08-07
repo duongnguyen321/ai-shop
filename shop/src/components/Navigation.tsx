@@ -14,6 +14,7 @@ import ThemeToggle from './ThemeToggle';
 import AccessibilitySettings from './AccessibilitySettings';
 import LanguageSwitcher from './LanguageSwitcher';
 import { Store, ShoppingCart, AutoAwesome } from '@mui/icons-material';
+// import Text from './Text';
 
 export default function Navigation() {
   const t = useTranslations('Navigation');

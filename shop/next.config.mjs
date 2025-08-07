@@ -9,7 +9,7 @@ const nextConfig = {
     SERVER_URL: process.env.SERVER_URL,
   },
   eslint: {
-    ignoreDuringBuilds: true,
+    // ignoreDuringBuilds: true,
   },
 };
 

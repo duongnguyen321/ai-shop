@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Card,
   CardBody,
@@ -24,21 +25,24 @@ import {
   SelectItem,
   Avatar,
   Pagination,
-  Spinner
+  Spinner,
 } from '@heroui/react';
 import { useSession } from 'next-auth/react';
 import {
   getUsers,
   getUserById,
   updateUserStatus,
-  AdminUser
+  AdminUser,
 } from '@/actions/admin-users';
 // import { UserRoleTypes } from '@prisma/client';
+import Text from '@/components/Text';
 
 type User = AdminUser;
 
 export default function AdminUsersPage() {
   const { data: session } = useSession();
+  const t = useTranslations('Admin');
+  const tCommon = useTranslations('Common');
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
@@ -60,9 +64,9 @@ export default function AdminUsersPage() {
           role: roleFilter,
           status: statusFilter,
           page,
-          limit: 20
+          limit: 20,
         });
-        
+
         setUsers(response.users);
         setTotalPages(response.totalPages);
         setTotalCount(response.totalCount);
@@ -76,7 +80,10 @@ export default function AdminUsersPage() {
     fetchUsers();
   }, [page, searchQuery, roleFilter, statusFilter]);
 
-  const handleUserAction = async (user: User, action: 'view' | 'edit' | 'suspend' | 'activate') => {
+  const handleUserAction = async (
+    user: User,
+    action: 'view' | 'edit' | 'suspend' | 'activate'
+  ) => {
     if (action === 'view' || action === 'edit') {
       // Fetch fresh user data
       try {
@@ -99,7 +106,7 @@ export default function AdminUsersPage() {
           role: roleFilter,
           status: statusFilter,
           page,
-          limit: 20
+          limit: 20,
         });
         setUsers(response.users);
         setTotalPages(response.totalPages);
@@ -112,27 +119,37 @@ export default function AdminUsersPage() {
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case 'superadmin': return 'danger';
-      case 'admin': return 'warning';
-      case 'user': return 'primary';
-      default: return 'default';
+      case 'superadmin':
+        return 'danger';
+      case 'admin':
+        return 'warning';
+      case 'user':
+        return 'primary';
+      default:
+        return 'default';
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'success';
-      case 'suspended': return 'danger';
-      case 'pending': return 'warning';
-      default: return 'default';
+      case 'active':
+        return 'success';
+      case 'suspended':
+        return 'danger';
+      case 'pending':
+        return 'warning';
+      default:
+        return 'default';
     }
   };
 
-  const filteredUsers = users.filter(user => {
-    const matchesSearch = user.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         user.email.toLowerCase().includes(searchQuery.toLowerCase());
+  const filteredUsers = users.filter((user) => {
+    const matchesSearch =
+      user.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      user.email.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesRole = roleFilter === 'all' || user.role === roleFilter;
-    const matchesStatus = statusFilter === 'all' || user.status === statusFilter;
+    const matchesStatus =
+      statusFilter === 'all' || user.status === statusFilter;
     return matchesSearch && matchesRole && matchesStatus;
   });
 
@@ -147,9 +164,11 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
+        <Text as="h1" className="text-2xl font-bold text-gray-900">
+          {t('userManagement')}
+        </Text>
         <div className="text-sm text-gray-600">
-          Total Users: {totalCount}
+          {t('totalUsers')}: {totalCount}
         </div>
       </div>
 
@@ -158,35 +177,39 @@ export default function AdminUsersPage() {
         <CardBody>
           <div className="flex gap-4 items-end">
             <Input
-              label="Search Users"
-              placeholder="Search by name or email..."
+              label={t('searchUsers')}
+              placeholder={t('searchUsersPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1"
             />
             <Select
-              label="Role"
-              placeholder="Filter by role"
+              label={t('role')}
+              placeholder={t('filterByRole')}
               selectedKeys={roleFilter !== 'all' ? [roleFilter] : []}
-              onSelectionChange={(keys) => setRoleFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setRoleFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
-              <SelectItem key="all">All Roles</SelectItem>
-              <SelectItem key="user">User</SelectItem>
-              <SelectItem key="admin">Admin</SelectItem>
-              <SelectItem key="superadmin">Super Admin</SelectItem>
+              <SelectItem key="all">{t('allRoles')}</SelectItem>
+              <SelectItem key="user">{t('user')}</SelectItem>
+              <SelectItem key="admin">{t('admin')}</SelectItem>
+              <SelectItem key="superadmin">{t('superAdmin')}</SelectItem>
             </Select>
             <Select
-              label="Status"
-              placeholder="Filter by status"
+              label={t('status')}
+              placeholder={t('filterByStatus')}
               selectedKeys={statusFilter !== 'all' ? [statusFilter] : []}
-              onSelectionChange={(keys) => setStatusFilter(Array.from(keys)[0] as string || 'all')}
+              onSelectionChange={(keys) =>
+                setStatusFilter((Array.from(keys)[0] as string) || 'all')
+              }
               className="w-48"
             >
-              <SelectItem key="all">All Status</SelectItem>
-              <SelectItem key="active">Active</SelectItem>
-              <SelectItem key="suspended">Suspended</SelectItem>
-              <SelectItem key="pending">Pending</SelectItem>
+              <SelectItem key="all">{t('allStatus')}</SelectItem>
+              <SelectItem key="active">{t('active')}</SelectItem>
+              <SelectItem key="suspended">{t('suspended')}</SelectItem>
+              <SelectItem key="pending">{t('pending')}</SelectItem>
             </Select>
           </div>
         </CardBody>
@@ -195,18 +218,20 @@ export default function AdminUsersPage() {
       {/* Users Table */}
       <Card>
         <CardHeader>
-          <h3 className="text-lg font-semibold">Users ({filteredUsers.length})</h3>
+          <Text as="h3" className="text-lg font-semibold">
+            {t('users')} ({filteredUsers.length.toString()})
+          </Text>
         </CardHeader>
         <CardBody className="p-0">
           <Table aria-label="Users table">
             <TableHeader>
-              <TableColumn>USER</TableColumn>
-              <TableColumn>ROLE</TableColumn>
-              <TableColumn>STATUS</TableColumn>
-              <TableColumn>ORDERS</TableColumn>
-              <TableColumn>TOTAL SPENT</TableColumn>
-              <TableColumn>LAST LOGIN</TableColumn>
-              <TableColumn>ACTIONS</TableColumn>
+              <TableColumn>{t('USER')}</TableColumn>
+              <TableColumn>{t('ROLE')}</TableColumn>
+              <TableColumn>{t('status')}</TableColumn>
+              <TableColumn>{t('ORDERS')}</TableColumn>
+              <TableColumn>{t('TOTAL_SPENT')}</TableColumn>
+              <TableColumn>{t('LAST_LOGIN')}</TableColumn>
+              <TableColumn>{t('actions')}</TableColumn>
             </TableHeader>
             <TableBody>
               {filteredUsers.map((user) => (
@@ -225,22 +250,29 @@ export default function AdminUsersPage() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Chip color={getRoleColor(user.role)} variant="flat" size="sm">
+                    <Chip
+                      color={getRoleColor(user.role)}
+                      variant="flat"
+                      size="sm"
+                    >
                       {user.role}
                     </Chip>
                   </TableCell>
                   <TableCell>
-                    <Chip color={getStatusColor(user.status)} variant="flat" size="sm">
+                    <Chip
+                      color={getStatusColor(user.status)}
+                      variant="flat"
+                      size="sm"
+                    >
                       {user.status}
                     </Chip>
                   </TableCell>
                   <TableCell>{user.orders}</TableCell>
                   <TableCell>${user.totalSpent.toFixed(2)}</TableCell>
                   <TableCell>
-                    {user.lastLogin 
+                    {user.lastLogin
                       ? new Date(user.lastLogin).toLocaleDateString()
-                      : 'Never'
-                    }
+                      : t('never')}
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-2">
@@ -249,7 +281,7 @@ export default function AdminUsersPage() {
                         variant="light"
                         onPress={() => handleUserAction(user, 'view')}
                       >
-                        View
+                        {t('view')}
                       </Button>
                       {session?.user?.role === 'superadmin' && (
                         <>
@@ -260,7 +292,7 @@ export default function AdminUsersPage() {
                               variant="light"
                               onPress={() => handleUserAction(user, 'suspend')}
                             >
-                              Suspend
+                              {t('suspend')}
                             </Button>
                           ) : (
                             <Button
@@ -269,7 +301,7 @@ export default function AdminUsersPage() {
                               variant="light"
                               onPress={() => handleUserAction(user, 'activate')}
                             >
-                              Activate
+                              {t('activate')}
                             </Button>
                           )}
                         </>
@@ -286,11 +318,7 @@ export default function AdminUsersPage() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center">
-          <Pagination
-            total={totalPages}
-            page={page}
-            onChange={setPage}
-          />
+          <Pagination total={totalPages} page={page} onChange={setPage} />
         </div>
       )}
 
@@ -299,7 +327,7 @@ export default function AdminUsersPage() {
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader>User Details</ModalHeader>
+              <ModalHeader>{t('userDetails')}</ModalHeader>
               <ModalBody>
                 {selectedUser && (
                   <div className="space-y-4">
@@ -310,40 +338,65 @@ export default function AdminUsersPage() {
                         size="lg"
                       />
                       <div>
-                        <h3 className="text-lg font-semibold">{selectedUser.name || 'N/A'}</h3>
+                        <h3 className="text-lg font-semibold">
+                          {selectedUser.name || 'N/A'}
+                        </h3>
                         <p className="text-gray-600">{selectedUser.email}</p>
                         <div className="flex gap-2 mt-2">
-                          <Chip color={getRoleColor(selectedUser.role)} variant="flat" size="sm">
+                          <Chip
+                            color={getRoleColor(selectedUser.role)}
+                            variant="flat"
+                            size="sm"
+                          >
                             {selectedUser.role}
                           </Chip>
-                          <Chip color={getStatusColor(selectedUser.status)} variant="flat" size="sm">
+                          <Chip
+                            color={getStatusColor(selectedUser.status)}
+                            variant="flat"
+                            size="sm"
+                          >
                             {selectedUser.status}
                           </Chip>
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm font-medium text-gray-700">Member Since</p>
-                        <p className="text-gray-900">{new Date(selectedUser.createdAt).toLocaleDateString()}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-700">Last Login</p>
+                        <p className="text-sm font-medium text-gray-700">
+                          {t('memberSince')}
+                        </p>
                         <p className="text-gray-900">
-                          {selectedUser.lastLogin 
-                            ? new Date(selectedUser.lastLogin).toLocaleDateString()
-                            : 'Never'
-                          }
+                          {new Date(
+                            selectedUser.createdAt
+                          ).toLocaleDateString()}
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-gray-700">Total Orders</p>
+                        <p className="text-sm font-medium text-gray-700">
+                          {t('lastLogin')}
+                        </p>
+                        <p className="text-gray-900">
+                          {selectedUser.lastLogin
+                            ? new Date(
+                                selectedUser.lastLogin
+                              ).toLocaleDateString()
+                            : t('never')}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-gray-700">
+                          {t('totalOrders')}
+                        </p>
                         <p className="text-gray-900">{selectedUser.orders}</p>
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-gray-700">Total Spent</p>
-                        <p className="text-gray-900">${selectedUser.totalSpent.toFixed(2)}</p>
+                        <p className="text-sm font-medium text-gray-700">
+                          {t('totalSpent')}
+                        </p>
+                        <p className="text-gray-900">
+                          ${selectedUser.totalSpent.toFixed(2)}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -351,7 +404,7 @@ export default function AdminUsersPage() {
               </ModalBody>
               <ModalFooter>
                 <Button variant="light" onPress={onClose}>
-                  Close
+                  {tCommon('close')}
                 </Button>
               </ModalFooter>
             </>

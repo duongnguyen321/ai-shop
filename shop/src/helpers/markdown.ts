@@ -11,27 +11,38 @@ export default function mdToHtml(markdown: string, html: boolean = false) {
     typographer: true,
     quotes: '“”‘’',
     langPrefix: 'hljs duonguyen-code language-',
-    highlight: function(str: string, lang: string) {
+    highlight: function (str: string, lang: string) {
       if (lang && hljs.getLanguage(lang)) {
         try {
           return hljs.highlight(str, {
-            language: lang
+            language: lang,
           }).value;
-        } catch (__) {
+        } catch (_) {
+          console.warn(
+            `Error highlighting code block with language "${lang}":`,
+            _
+          );
+          return ''; // use external default escaping
         }
       } else {
         try {
           return hljs.highlightAuto(str).value;
-        } catch (__) {
+        } catch (_) {
+          console.warn(
+            'Error highlighting code block with auto-detected language:',
+            _
+          );
+          return ''; // use external default escaping
         }
       }
-      return ''; // use external default escaping
-    }
+    },
   });
   return md?.render(markdownReplace(markdown));
 }
 
 export function mdToText(markdown: string) {
-  return mdToHtml(markdown, false).replace(/<[^>]*>?/gm, '').replace(/\n/gm, ' ').trim();
-
+  return mdToHtml(markdown, false)
+    .replace(/<[^>]*>?/gm, '')
+    .replace(/\n/gm, ' ')
+    .trim();
 }

@@ -1,7 +1,7 @@
 import { MAIN_URL } from '@/configs/site.config';
 
 const templateDefault = (message: string) => {
-	const html = `
+  const html = `
   <!DOCTYPE html>
 <html lang="vi">
   <head>
@@ -24,32 +24,35 @@ const templateDefault = (message: string) => {
 </html>
   `;
 
-	let template = html.replaceAll(
-		'{{URL}}',
-		MAIN_URL as string
-	);
-	template = template.replaceAll('{{message}}', message);
-	return template;
+  let template = html.replaceAll('{{URL}}', MAIN_URL as string);
+  template = template.replaceAll('{{message}}', message);
+  return template;
 };
 
-export const generateMessage = (message: string, subject: string, params?: any) => {
-	let template
-	switch (subject) {
-
-		default:
-			template = templateDefault(message);
-			break;
-	}
-	return template;
+export const generateMessage = (
+  message: string,
+  subject: string
+  //  params?: any
+) => {
+  let template;
+  switch (subject) {
+    default:
+      template = templateDefault(message);
+      break;
+  }
+  return template;
 };
 
-export const generateSubject = (subject: string, message: string, params?: any) => {
-	let generate = subject;
-	switch (subject) {
-
-		default:
-			generate = 'Cảm ơn bạn đã để lại lời nhắn!';
-			break;
-	}
-	return generate;
+export const generateSubject = (
+  subject: string
+  // message: string,
+  // params?: any
+) => {
+  let generate = subject;
+  switch (subject) {
+    default:
+      generate = 'Cảm ơn bạn đã để lại lời nhắn!';
+      break;
+  }
+  return generate;
 };

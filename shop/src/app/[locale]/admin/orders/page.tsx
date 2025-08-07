@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Card,
   CardBody,
@@ -26,7 +27,7 @@ import {
   Spinner,
   Divider,
 } from '@heroui/react';
-import { useSession } from 'next-auth/react';
+// import { useSession } from 'next-auth/react';
 import {
   getOrders,
   getOrderById,
@@ -35,6 +36,7 @@ import {
   AdminOrder,
 } from '@/actions/admin-orders';
 import { OrderStatus } from '@prisma/client';
+import Text from '@/components/Text';
 
 type Order = AdminOrder;
 
@@ -49,7 +51,9 @@ const ORDER_STATUSES = [
 ];
 
 export default function AdminOrdersPage() {
-  const { data: _session } = useSession();
+  // const { data: _session } = useSession();
+  const t = useTranslations('Admin');
+  const tCommon = useTranslations('Common');
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -169,9 +173,12 @@ export default function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Order Management</h1>
+        <Text as="h1" className="text-2xl font-bold text-gray-900">
+          {t('orderManagement')}
+        </Text>
         <div className="text-sm text-gray-600">
-          Total Orders: {totalCount} | Revenue: ${totalRevenue.toFixed(2)}
+          {t('totalOrders')}: {totalCount} | {t('revenue')}: $
+          {totalRevenue.toFixed(2)}
         </div>
       </div>
 
@@ -182,7 +189,7 @@ export default function AdminOrdersPage() {
             <div className="text-2xl font-bold text-orange-600">
               {orders.filter((o) => o.status === OrderStatus.pending).length}
             </div>
-            <div className="text-sm text-gray-600">Pending</div>
+            <div className="text-sm text-gray-600">{t('pending')}</div>
           </CardBody>
         </Card>
         <Card>
@@ -190,7 +197,7 @@ export default function AdminOrdersPage() {
             <div className="text-2xl font-bold text-blue-600">
               {orders.filter((o) => o.status === OrderStatus.processing).length}
             </div>
-            <div className="text-sm text-gray-600">Processing</div>
+            <div className="text-sm text-gray-600">{t('processing')}</div>
           </CardBody>
         </Card>
         <Card>
@@ -198,7 +205,7 @@ export default function AdminOrdersPage() {
             <div className="text-2xl font-bold text-green-600">
               {orders.filter((o) => o.status === OrderStatus.shipped).length}
             </div>
-            <div className="text-sm text-gray-600">Shipped</div>
+            <div className="text-sm text-gray-600">{t('shipped')}</div>
           </CardBody>
         </Card>
         <Card>
@@ -206,7 +213,7 @@ export default function AdminOrdersPage() {
             <div className="text-2xl font-bold text-purple-600">
               {orders.filter((o) => o.status === OrderStatus.delivered).length}
             </div>
-            <div className="text-sm text-gray-600">Delivered</div>
+            <div className="text-sm text-gray-600">{t('delivered')}</div>
           </CardBody>
         </Card>
       </div>
@@ -216,15 +223,15 @@ export default function AdminOrdersPage() {
         <CardBody>
           <div className="flex gap-4 items-end">
             <Input
-              label="Search Orders"
-              placeholder="Search by order ID, email, or name..."
+              label={t('searchOrders')}
+              placeholder={t('searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1"
             />
             <Select
-              label="Status"
-              placeholder="Filter by status"
+              label={t('status')}
+              placeholder={t('filterByStatus')}
               selectedKeys={statusFilter !== 'all' ? [statusFilter] : []}
               onSelectionChange={(keys) =>
                 setStatusFilter((Array.from(keys)[0] as string) || 'all')
@@ -232,25 +239,25 @@ export default function AdminOrdersPage() {
               className="w-48"
             >
               <>
-                <SelectItem key="all">All Status</SelectItem>
+                <SelectItem key="all">{t('allStatus')}</SelectItem>
                 {ORDER_STATUSES.map((status) => (
                   <SelectItem key={status}>{getStatusText(status)}</SelectItem>
                 ))}
               </>
             </Select>
             <Select
-              label="Date"
-              placeholder="Filter by date"
+              label={t('date')}
+              placeholder={t('filterByDate')}
               selectedKeys={dateFilter !== 'all' ? [dateFilter] : []}
               onSelectionChange={(keys) =>
                 setDateFilter((Array.from(keys)[0] as string) || 'all')
               }
               className="w-48"
             >
-              <SelectItem key="all">All Time</SelectItem>
-              <SelectItem key="today">Today</SelectItem>
-              <SelectItem key="week">This Week</SelectItem>
-              <SelectItem key="month">This Month</SelectItem>
+              <SelectItem key="all">{t('allTime')}</SelectItem>
+              <SelectItem key="today">{t('today')}</SelectItem>
+              <SelectItem key="week">{t('thisWeek')}</SelectItem>
+              <SelectItem key="month">{t('thisMonth')}</SelectItem>
             </Select>
           </div>
         </CardBody>
@@ -259,20 +266,20 @@ export default function AdminOrdersPage() {
       {/* Orders Table */}
       <Card>
         <CardHeader>
-          <h3 className="text-lg font-semibold">
-            Orders ({filteredOrders.length})
-          </h3>
+          <Text as="h3" className="text-lg font-semibold">
+            {t('orders')} ({filteredOrders.length.toString()})
+          </Text>
         </CardHeader>
         <CardBody className="p-0">
           <Table aria-label="Orders table">
             <TableHeader>
-              <TableColumn>ORDER ID</TableColumn>
-              <TableColumn>CUSTOMER</TableColumn>
-              <TableColumn>ITEMS</TableColumn>
-              <TableColumn>TOTAL</TableColumn>
-              <TableColumn>STATUS</TableColumn>
-              <TableColumn>DATE</TableColumn>
-              <TableColumn>ACTIONS</TableColumn>
+              <TableColumn>{t('orderId')}</TableColumn>
+              <TableColumn>{t('customer')}</TableColumn>
+              <TableColumn>{t('items')}</TableColumn>
+              <TableColumn>{t('total')}</TableColumn>
+              <TableColumn>{t('status')}</TableColumn>
+              <TableColumn>{t('date')}</TableColumn>
+              <TableColumn>{t('actions')}</TableColumn>
             </TableHeader>
             <TableBody>
               {filteredOrders.map((order) => (
@@ -352,7 +359,7 @@ export default function AdminOrdersPage() {
                         }
                       }}
                     >
-                      View Details
+                      {t('viewDetails')}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -374,7 +381,7 @@ export default function AdminOrdersPage() {
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader>Order Details</ModalHeader>
+              <ModalHeader>{t('orderDetails')}</ModalHeader>
               <ModalBody>
                 {selectedOrder && (
                   <div className="space-y-6">
@@ -401,14 +408,18 @@ export default function AdminOrdersPage() {
 
                     {/* Customer Info */}
                     <div>
-                      <h4 className="font-medium mb-2">Customer Information</h4>
+                      <h4 className="font-medium mb-2">{t('customerInfo')}</h4>
                       <div className="bg-gray-50 p-3 rounded-lg">
                         <p>
-                          <span className="font-medium">Name:</span>{' '}
+                          <span className="font-medium">
+                            {tCommon('name')}:
+                          </span>{' '}
                           {selectedOrder.userName || 'N/A'}
                         </p>
                         <p>
-                          <span className="font-medium">Email:</span>{' '}
+                          <span className="font-medium">
+                            {tCommon('email')}:
+                          </span>{' '}
                           {selectedOrder.userEmail}
                         </p>
                       </div>
@@ -416,7 +427,9 @@ export default function AdminOrdersPage() {
 
                     {/* Shipping Address */}
                     <div>
-                      <h4 className="font-medium mb-2">Shipping Address</h4>
+                      <h4 className="font-medium mb-2">
+                        {t('shippingAddress')}
+                      </h4>
                       <div className="bg-gray-50 p-3 rounded-lg">
                         {selectedOrder.shippingAddress ? (
                           <>
@@ -438,14 +451,14 @@ export default function AdminOrdersPage() {
 
                     {/* Order Items */}
                     <div>
-                      <h4 className="font-medium mb-2">Order Items</h4>
+                      <h4 className="font-medium mb-2">{t('orderItems')}</h4>
                       <div className="border rounded-lg overflow-hidden">
                         <Table removeWrapper>
                           <TableHeader>
-                            <TableColumn>PRODUCT</TableColumn>
-                            <TableColumn>QUANTITY</TableColumn>
-                            <TableColumn>PRICE</TableColumn>
-                            <TableColumn>SUBTOTAL</TableColumn>
+                            <TableColumn>{t('product')}</TableColumn>
+                            <TableColumn>{tCommon('quantity')}</TableColumn>
+                            <TableColumn>{tCommon('price')}</TableColumn>
+                            <TableColumn>{t('subtotal')}</TableColumn>
                           </TableHeader>
                           <TableBody>
                             {selectedOrder.items.map((item, index) => (
@@ -465,23 +478,23 @@ export default function AdminOrdersPage() {
 
                     {/* Order Summary */}
                     <div>
-                      <h4 className="font-medium mb-2">Order Summary</h4>
+                      <h4 className="font-medium mb-2">{t('orderSummary')}</h4>
                       <div className="bg-gray-50 p-4 rounded-lg space-y-2">
                         <div className="flex justify-between">
-                          <span>Subtotal:</span>
+                          <span>{t('subtotal')}:</span>
                           <span>${selectedOrder.subtotal.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Tax:</span>
+                          <span>{t('tax')}:</span>
                           <span>${selectedOrder.tax.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Shipping:</span>
+                          <span>{t('shipping')}:</span>
                           <span>${selectedOrder.shipping.toFixed(2)}</span>
                         </div>
                         <Divider />
                         <div className="flex justify-between font-semibold text-lg">
-                          <span>Total:</span>
+                          <span>{t('total')}:</span>
                           <span>${selectedOrder.total.toFixed(2)}</span>
                         </div>
                       </div>
@@ -491,17 +504,19 @@ export default function AdminOrdersPage() {
                     {selectedOrder.trackingNumber && (
                       <div>
                         <h4 className="font-medium mb-2">
-                          Tracking Information
+                          {t('trackingInfo')}
                         </h4>
                         <div className="bg-gray-50 p-3 rounded-lg">
                           <p>
                             <span className="font-medium">
-                              Tracking Number:
+                              {t('trackingNumber')}:
                             </span>{' '}
                             {selectedOrder.trackingNumber}
                           </p>
                           <p>
-                            <span className="font-medium">Last Updated:</span>{' '}
+                            <span className="font-medium">
+                              {t('lastUpdated')}:
+                            </span>{' '}
                             {new Date(
                               selectedOrder.updatedAt
                             ).toLocaleDateString()}
@@ -514,7 +529,7 @@ export default function AdminOrdersPage() {
               </ModalBody>
               <ModalFooter>
                 <Button variant="light" onPress={onClose}>
-                  Close
+                  {t('close')}
                 </Button>
                 {selectedOrder?.status === OrderStatus.processing && (
                   <Button
@@ -524,7 +539,7 @@ export default function AdminOrdersPage() {
                       onClose();
                     }}
                   >
-                    Mark as Shipped
+                    {t('markAsShipped')}
                   </Button>
                 )}
               </ModalFooter>

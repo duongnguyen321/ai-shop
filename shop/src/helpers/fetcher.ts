@@ -37,7 +37,8 @@ const fetcher = async (
       } else {
         bodyForLog = options.body;
       }
-    } catch (e) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (_) {
       bodyForLog = '[Unparseable body]';
     }
   }
@@ -78,7 +79,8 @@ const fetcher = async (
       }
 
       return data;
-    } catch (e) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (_) {
       // Log parsing error on server
       if (isServer) {
         console.info(

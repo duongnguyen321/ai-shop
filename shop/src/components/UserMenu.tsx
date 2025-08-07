@@ -1,6 +1,7 @@
 'use client';
 
 import { useSession, signOut } from 'next-auth/react';
+import {useTranslations} from 'next-intl';
 import { 
   Dropdown, 
   DropdownTrigger, 
@@ -9,25 +10,28 @@ import {
   Button,
   User
 } from '@heroui/react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import {Link} from '@/i18n/navigation';
+import { useRouter } from '@/i18n/navigation';
+import Text from './Text';
 
 export default function UserMenu() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const t = useTranslations('UserMenu');
+  const tCommon = useTranslations('Common');
 
   if (status === 'loading') {
-    return <div>Loading...</div>;
+    return <div>{tCommon('loading')}</div>;
   }
 
   if (!session) {
     return (
       <div className="flex gap-2">
         <Button as={Link} href="/auth/signin" variant="ghost">
-          Sign In
+          {t('signIn')}
         </Button>
         <Button as={Link} href="/auth/signup" color="primary">
-          Sign Up
+          {t('signUp')}
         </Button>
       </div>
     );
@@ -49,33 +53,33 @@ export default function UserMenu() {
       </DropdownTrigger>
       <DropdownMenu aria-label="User menu actions" variant="flat">
         <DropdownItem key="profile" className="h-14 gap-2">
-          <p className="font-bold">Signed in as</p>
+          <Text as="p" className="font-bold">{t('signedInAs')}</Text>
           <p className="font-bold">{session.user?.email}</p>
         </DropdownItem>
         <DropdownItem key="settings">
-          My Settings
+          {t('settings')}
         </DropdownItem>
         <DropdownItem key="dashboard" onPress={() => router.push('/dashboard')}>
-          Dashboard
+          {t('dashboard')}
         </DropdownItem>
         <DropdownItem key="analytics">
-          Analytics
+          {t('analytics')}
         </DropdownItem>
         <DropdownItem key="system">
-          System
+          {t('system')}
         </DropdownItem>
         <DropdownItem key="configurations">
-          Configurations
+          {t('configurations')}
         </DropdownItem>
         <DropdownItem key="help_and_feedback">
-          Help & Feedback
+          {t('helpFeedback')}
         </DropdownItem>
         <DropdownItem 
           key="logout" 
           color="danger"
           onPress={() => signOut({ callbackUrl: '/' })}
         >
-          Sign Out
+          {t('signOut')}
         </DropdownItem>
       </DropdownMenu>
     </Dropdown>

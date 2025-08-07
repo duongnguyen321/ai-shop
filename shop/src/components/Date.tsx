@@ -1,5 +1,6 @@
 import moment from 'moment';
 import Title from './Text';
+import { useLocale } from 'next-intl';
 import 'moment/locale/vi';
 import 'moment/locale/en';
 export type Locale = 'vi' | 'en';
@@ -22,10 +23,13 @@ export const getDate = (date: string | number, locale: Locale = 'vi') => {
  */
 export default function Date({
   date,
-  locale = 'vi',
+  locale,
 }: {
   date: string | number;
-  locale: Locale;
+  locale?: Locale;
 }) {
-  return <Title>{getDate(date, locale)}</Title>;
+  const currentLocale = useLocale() as Locale;
+  const effectiveLocale = locale || currentLocale || 'vi';
+  
+  return <Title>{getDate(date, effectiveLocale)}</Title>;
 }
