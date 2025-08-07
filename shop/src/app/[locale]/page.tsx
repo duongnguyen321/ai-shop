@@ -2,6 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import AIChatInterface from '@/components/AIChatInterface';
+import Text from '@/components/Text';
 import { Card, CardBody } from '@heroui/react';
 import { AutoAwesome, ShoppingBag, Security, Speed } from '@mui/icons-material';
 
@@ -13,48 +14,48 @@ export default function HomePage() {
       {/* Hero Section */}
       <header className="py-12 text-center px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 vibrant-accent">
+          <Text as="h1" className="text-4xl md:text-6xl font-bold mb-6 vibrant-accent">
             {t('title')}
-          </h1>
-          <p className="text-foreground/80 text-xl md:text-2xl mb-8 leading-relaxed">
+          </Text>
+          <Text as="p" className="text-foreground/80 text-xl md:text-2xl mb-8 leading-relaxed">
             {t('welcome')}
-          </p>
+          </Text>
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <Card className="hover-lift glass">
               <CardBody className="text-center p-6">
                 <AutoAwesome className="text-4xl text-primary-500 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <Text as="h3" className="text-lg font-semibold text-foreground mb-2">
                   {t('aiPowered')}
-                </h3>
-                <p className="text-foreground/70">
+                </Text>
+                <Text as="p" className="text-foreground/70">
                   {t('aiPoweredDesc')}
-                </p>
+                </Text>
               </CardBody>
             </Card>
 
             <Card className="hover-lift glass">
               <CardBody className="text-center p-6">
                 <ShoppingBag className="text-4xl text-secondary-500 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <Text as="h3" className="text-lg font-semibold text-foreground mb-2">
                   {t('easyShopping')}
-                </h3>
-                <p className="text-foreground/70">
+                </Text>
+                <Text as="p" className="text-foreground/70">
                   {t('easyShoppingDesc')}
-                </p>
+                </Text>
               </CardBody>
             </Card>
 
             <Card className="hover-lift glass">
               <CardBody className="text-center p-6">
                 <Security className="text-4xl text-success-500 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <Text as="h3" className="text-lg font-semibold text-foreground mb-2">
                   {t('secureFast')}
-                </h3>
-                <p className="text-foreground/70">
+                </Text>
+                <Text as="p" className="text-foreground/70">
                   {t('secureFastDesc')}
-                </p>
+                </Text>
               </CardBody>
             </Card>
           </div>
